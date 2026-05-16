@@ -1,0 +1,24 @@
+FROM node:20.9.0-alpine3.18
+
+WORKDIR /usr/app
+
+ENV PATH ./node_modules/.bin:$PATH
+
+COPY jest.config.js .
+COPY package.json .
+COPY yarn.lock .
+COPY swagger.json .
+COPY tsconfig.json .
+
+COPY src src
+COPY typings typings
+
+RUN addgroup -S tamm && adduser -S -g tamm tamm && chown -R tamm:tamm .
+
+RUN apk add --no-cache curl
+
+USER tamm
+
+RUN yarn install --ignore-engines --no-progress
+
+CMD ["yarn", "start"]

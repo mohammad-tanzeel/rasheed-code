@@ -1,0 +1,44 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`formatPayloadForJobPreference when data not saved should return data, when non uae experience 1`] = `
+{
+  "jobExperience": {
+    "endDate": "2012-05-31",
+    "entityCountryId": 100207,
+    "entityId": 0,
+    "entityIndustryId": 100966,
+    "entitySectorId": 1406,
+    "jobTitleId": 103068,
+    "otherEntity": "Hurix Systems Pvt Ltd",
+    "primaryJobRole": "Senior Technical Developer",
+    "seniorityLevelId": undefined,
+    "startDate": "2011-11-01",
+    "workModeId": 100720,
+    "workTypeId": 100732,
+  },
+}
+`;
+
+exports[`formatPayloadForJobPreference when data not saved should return data, when uae experience 1`] = `
+{
+  "jobExperience": {
+    "endDate": "2012-05-31",
+    "entityCountryId": 100158,
+    "entityId": 0,
+    "entityIndustryId": 100966,
+    "entityLocationCityId": 100325,
+    "entityLocationEmirateId": 100278,
+    "entitySectorId": 1406,
+    "jobTitleId": 0,
+    "otherEntity": "Hurix Systems Pvt Ltd",
+    "otherJobTitle": "Some Dummy Job Title",
+    "otherSeniorityLevel": "Seniority Level II",
+    "primaryJobRole": "Senior Technical Developer",
+    "reasonforLeaving": "Better Opportunities",
+    "seniorityLevelId": undefined,
+    "startDate": "2011-11-01",
+    "workModeId": 100720,
+    "workTypeId": 100732,
+  },
+}
+`;

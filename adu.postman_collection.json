@@ -1,0 +1,2456 @@
+{
+	"info": {
+		"_postman_id": "5b6a46a9-e5cd-4edc-b7a2-4d2b2503200f",
+		"name": "UEP - ADU End Points",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33503100",
+		"_collection_link": "https://tamm77-1184.postman.co/workspace/Team-Workspace~d47daff6-7f2e-4482-811c-948a90c33cb4/collection/33503100-5b6a46a9-e5cd-4edc-b7a2-4d2b2503200f?action=share&source=collection_link&creator=33503100"
+	},
+	"item": [
+		{
+			"name": "Lookup",
+			"item": [
+				{
+					"name": "Get Lookups",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"lookupType\": \"seniority-level\", \"pageSize\": 202\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/lookup/v1/fetchLookups",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"lookup",
+								"v1",
+								"fetchLookups"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Lookup Types",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/lookup/v1/fetchLookupsTypes",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"lookup",
+								"v1",
+								"fetchLookupsTypes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Entities",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"entityType\": \"1402\",\n   \"search\": \"Black\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/lookup/v1/fetchEntities",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"lookup",
+								"v1",
+								"fetchEntities"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Job",
+			"item": [
+				{
+					"name": "Fetch Jobs",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"page\": 1,\n    \"sortBy\": \" jobTitleEn \",\n    \"sortType\": \"asc\",\n    \"filters\": {\n            // \"vacancyType\": [\n            //     100731,\n            //     100732\n            // ],\n            // \"entitySector\": [\n            //     1401\n            // ],\n            // \"entityIndustry\": [\n            //     100957\n            // ],\n            \"location\": [\n                // 100278\n                100279\n            ]\n            // \"trainingType\": [\n            //     100725,\n            //     100726\n            // ]\n        }\n    }\n    // \"filters\": {\n    //     \"jobTitle\": \" Software Engineer \",\n    //     \"vacancyType\": [\n    //         10879\n    //     ],\n    //     \"companyName\": \" Tech Solutions Ltd\",\n    //     \"entitySector\": [\n    //         10355\n    //     ],\n    //     \"location\": [\n    //         10012\n    //     ],\n    //     \"carrerLevel\": [\n    //         10879,\n    //         10878\n    //     ],\n    //     \"jobType\": [\n    //         10189,\n    //         10199\n    //     ],\n    //     \"trainingType\": [\n    //         10100,\n    //         10199\n    //     ],\n    //     \"salaryRange\": {\n    //         \"min\": 1000,\n    //         \"max\": 1300\n    //     },\n    //     \"matchingScore\": {\n    //         \"min\": 20,\n    //         \"max\": 80\n    //     },\n    //     \"salaryLookup\": [\n    //         11020,\n    //         11025\n    //     ]\n    // }\n// }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/job/v1/fetchJobs",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"job",
+								"v1",
+								"fetchJobs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Discover Jobs",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"page\": 1,\n    \"sortBy\": \"Newly\",\n    \"filters\" :{\n        \"emiratesIds\": [100282]\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/job/v1/fetchDiscoverJobs",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"job",
+								"v1",
+								"fetchDiscoverJobs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Discover Job Detail",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/job/v1/fetchJobDetail/0ee95e52-2de1-4c05-87a9-f81866526c29",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"job",
+								"v1",
+								"fetchJobDetail",
+								"0ee95e52-2de1-4c05-87a9-f81866526c29"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch General Search",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/job/v1/fetchGeneralSearch?pageNumber=1&pageSize=10&searchKeyword=",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"job",
+								"v1",
+								"fetchGeneralSearch"
+							],
+							"query": [
+								{
+									"key": "pageNumber",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								},
+								{
+									"key": "searchKeyword",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Wishlist",
+			"item": [
+				{
+					"name": "Wishlist Search",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"page\": 1,\n    \"sortBy\": \"relevance\",\n    \"sortType\": \"desc\",\n    \"filters\": {\n        \"jobTitle\": \"Software Engineer\",\n        \"vacancyType\": [\n            1,\n            2\n        ],\n        \"companyName\": \"Tech Corp\",\n        \"entitySector\": [\n            3,\n            4\n        ],\n        \"location\": [\n            5,\n            6\n        ],\n        \"careerLevel\": [\n            7,\n            8\n        ],\n        \"jobType\": [\n            9,\n            10\n        ],\n        \"trainingType\": [\n            11,\n            12\n        ],\n        \"salaryRange\": {\n            \"min\": \"3000\",\n            \"max\": \"5000\"\n        },\n        \"matchingScore\": {\n            \"min\": \"60\",\n            \"max\": \"100\"\n        },\n        \"salaryLookup\": [\n            13,\n            14\n        ]\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/wishlist/v1/fetchWishlists",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"wishlist",
+								"v1",
+								"fetchWishlists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create/Update Wishlist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"vacancySSKey\": \"abc123-xyz456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/wishlist/v1/saveWishlist",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"wishlist",
+								"v1",
+								"saveWishlist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Wishlist Item",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/wishlist/v1/deleteWishlist/de615d83-6b82-4225-bfe4-02f7e33ae03b",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"wishlist",
+								"v1",
+								"deleteWishlist",
+								"de615d83-6b82-4225-bfe4-02f7e33ae03b"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Document",
+			"item": [
+				{
+					"name": "Download File",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/document/v1/download/27fee533-4824-4fc5-819b-3db8aba4dd15?download=true",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"document",
+								"v1",
+								"download",
+								"27fee533-4824-4fc5-819b-3db8aba4dd15"
+							],
+							"query": [
+								{
+									"key": "download",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Entity Logo Download",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/document/v1/download/cc0166d7-6dc1-48f1-8a5e-eadd229077f6",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"document",
+								"v1",
+								"download",
+								"cc0166d7-6dc1-48f1-8a5e-eadd229077f6"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload File",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "Auth-Third-Party-Token",
+								"value": "{{THIRD_PARTY_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{SMARTPASS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"documentType\": \"certificate\",\r\n    \"fileId\": \"workbenchFile__1584059430552.pdf__XQvW6vb3OjE7dZ7ydvVvhYEKu2xxxo9iQ1lpgSiygi0x\",\r\n    \"fileName\": \"1584059430552.pdf\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/document/v1/upload",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"document",
+								"v1",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Nomination",
+			"item": [
+				{
+					"name": "Nominations Search Post",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							},
+							{
+								"key": "osuid",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"page\": 1\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/nomination/v1/fetchNominations",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"nomination",
+								"v1",
+								"fetchNominations"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Untitled Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"page\": \"<long>\",\n  \"sortBy\": \"\",\n  \"sortType\": \"\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/v1/nominations/search",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"nominations",
+										"search"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"nominationSSKey\": \"\",\n        \"nominationStatus\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"nominationRejectionReason\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"jobId\": \"<long>\",\n        \"jobTitle\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"jobDescription\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"jobSkills\": [\n          {\n            \"skillId\": \"<long>\",\n            \"skillTitle\": {\n              \"en\": \"\",\n              \"ar\": \"\"\n            }\n          },\n          {\n            \"skillId\": \"<long>\",\n            \"skillTitle\": {\n              \"en\": \"\",\n              \"ar\": \"\"\n            }\n          }\n        ],\n        \"jobLocationEn\": \"\",\n        \"jobLocationAr\": \"\",\n        \"companyId\": \"<long>\",\n        \"companyName\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"jobIndustryId\": \"<long>\",\n        \"jobIndustry\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"createdAt\": \"\"\n      },\n      {\n        \"nominationSSKey\": \"\",\n        \"nominationStatus\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"nominationRejectionReason\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"jobId\": \"<long>\",\n        \"jobTitle\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"jobDescription\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"jobSkills\": [\n          {\n            \"skillId\": \"<long>\",\n            \"skillTitle\": {\n              \"en\": \"\",\n              \"ar\": \"\"\n            }\n          },\n          {\n            \"skillId\": \"<long>\",\n            \"skillTitle\": {\n              \"en\": \"\",\n              \"ar\": \"\"\n            }\n          }\n        ],\n        \"jobLocationEn\": \"\",\n        \"jobLocationAr\": \"\",\n        \"companyId\": \"<long>\",\n        \"companyName\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"jobIndustryId\": \"<long>\",\n        \"jobIndustry\": {\n          \"en\": \"\",\n          \"ar\": \"\"\n        },\n        \"createdAt\": \"\"\n      }\n    ],\n    \"totalCount\": \"<long>\"\n  },\n  \"error\": [\n    {\n      \"code\": \"<long>\",\n      \"descriptionEn\": \"\",\n      \"descriptionAr\": \"\",\n      \"details\": \"\",\n      \"validationErrors\": [\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        },\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        }\n      ]\n    },\n    {\n      \"code\": \"<long>\",\n      \"descriptionEn\": \"\",\n      \"descriptionAr\": \"\",\n      \"details\": \"\",\n      \"validationErrors\": [\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        },\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        }\n      ]\n    }\n  ],\n  \"success\": \"<boolean>\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Nomination",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "osuid",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jobSSKey\": \"924c8f4d-789a-47a6-8d97-f1848891028e\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/nomination/v1/saveNomination",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"nomination",
+								"v1",
+								"saveNomination"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Nomination Count",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Auth-Third-Party-Token",
+								"value": "{{THIRD_PARTY_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{SMARTPASS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/nomination/v1/fetchNominationCount",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"nomination",
+								"v1",
+								"fetchNominationCount"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Offer",
+			"item": [
+				{
+					"name": "Update Offer Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"isAccepted\": true,\n    \"jobOfferSSKey\": \"ad55ae37-ce11-4007-9d0a-00a59f83ef2f\"\n}\n\n\n\n\n\n\n\n\n\n\n\n// {\n//     \"jobOfferSSKey\": \"offer123-xyz789\",\n//     \"isAccepted\": false,\n//     \"rejectionReasonId\": 2,\n//     \"rejectionResonDetail\": {\n//         \"en\": \"Salary doesn't meet expectations\",\n//         \"ar\": \"الراتب لا يفي بالتوقعات\"\n//     }\n// }\n\n\n// {\n//     \"isAccepted\": true,\n//     \"jobOfferSSKey\": \"1e4d0b16-1b64-41bb-be3e-5a8017b28add\"\n// }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/offer/v1/saveOfferStatus",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"offer",
+								"v1",
+								"saveOfferStatus"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Offers Count",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/offer/v1/fetchOfferCount",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"offer",
+								"v1",
+								"fetchOfferCount"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch Offers",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/offer/v1/fetchOffers",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"offer",
+								"v1",
+								"fetchOffers"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Profile",
+			"item": [
+				{
+					"name": "Additional Information",
+					"item": [
+						{
+							"name": "GET Additional Information",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "Auth-Third-Party-Token",
+										"value": "{{THIRD_PARTY_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "{{SMARTPASS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchAdditionalInformation",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchAdditionalInformation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Additional Information",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "{{SMARTPASS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "Auth-Third-Party-Token",
+										"value": "{{THIRD_PARTY_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"maritalStatusID\": 100003,\n    \"numberOfDependents\": 2,\n    \"nationalServiceStatusID\": 100670,\n    \"drivingLicenseTypeID\": 100009,\n    \"isStayUpdatedWithJobs\": true,\n    \"isPOD\": false,\n    \"isEligibleForSSA\": false,\n    \"jobSearchDurationID\": 100694,\n    \"preferredComChannelIds\": [\n        100739,\n        100740,\n        100741,\n        100738\n    ],\n    \"isInterestedInJobs\": true,\n    \"nationalServiceEvidenceDocSSKey\": \"411211db-9a0e-4f8c-8078-e8238e85e2c7\",\n    \"militaryServiceGradeID\": 100677\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveAdditionalInformation",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveAdditionalInformation"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Certificates",
+					"item": [
+						{
+							"name": "GET Certificates",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchCertificates",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchCertificates"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Certificate",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "522143cc-e0eb-4faf-af2c-13b732ef9d64",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"certificationTitleID\": 100852,\n    \"certificationTypeID\": 100790,\n    \"completionDate\": \"2025-05-30\",\n    \"doesThisCertificateExpire\": true,\n    \"certificateScore\": \"98\",\n    \"instituteID\": 118240,\n    \"countryID\": 100173,\n    \"certificateSSKey\": \"temp-1d42834b-68dc-48dc-b339-faf0f6acd25d\",\n    \"expiryDate\": \"2030-06-30\",\n    \"certificationCopyDocumentSSKey\": {\n        \"fileId\": 41846,\n        \"fileSSKey\": \"b64c9376-87f1-481c-afa3-3b87967ade7d\",\n        \"fileName\": \"complete_react_developer__course_guideline_and_code_pdf.pdf\",\n        \"fileType\": \"application/pdf\",\n        \"size\": 94721,\n        \"documentTypeId\": 2502\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveCertificate",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveCertificate"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "DELETE Certificate",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parseCVSSKey",
+										"value": "c59ca171-9b4c-4a28-bc72-862e00e70a06",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/deleteCertificate/:certificateSSKey",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"deleteCertificate",
+										":certificateSSKey"
+									],
+									"variable": [
+										{
+											"key": "certificateSSKey",
+											"value": "d219380f-86fe-4c74-b9fa-c4ee8b705ce6"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT saveHasCertificate",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"hasCertificate\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveHasCertificate",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveHasCertificate"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Contact Info",
+					"item": [
+						{
+							"name": "GET Contact Info",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchContactInfo",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchContactInfo"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Contact Info",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parseCVSSKey",
+										"value": "c59ca171-9b4c-4a28-bc72-862e00e70a06",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"phone2\": \"971501234567\",\n    \"linkedInUrl\": \"https://linkedin.com/in/example12345\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveContactInfo",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveContactInfo"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Education Info",
+					"item": [
+						{
+							"name": "GET Education Info",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedCVSSKey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchEducationInfo",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchEducationInfo"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Education Info",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"educationLevelId\": 100788,\n    \"degree\": 118259,\n    \"fieldOfStudy\": 118261,\n    \"specialization\": 0,\n    \"countryOfEducation\": 100110,\n    \"institution\": 118240,\n    \"graduationDate\": \"2025-05-15\",\n    \"gradingSystem\": 100570,\n    \"score\": \"80\",\n    \"certificationCopySSKey\": {\n        \"fileId\": 41876,\n        \"fileSSKey\": \"e5031989-75e7-4d82-8608-30ecfd98949a\",\n        \"fileName\": \"complete_react_developer__course_guideline_and_code_pdf.pdf\",\n        \"fileType\": \"application/pdf\",\n        \"size\": 94721,\n        \"documentTypeId\": 2502\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveEducationInfo",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveEducationInfo"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "DELETE Education Info",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedCVSSKey",
+										"value": "99047a8d-84d0-49c9-9818-0eb3dde006ff",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/deleteEducationInfo/:educationSSkey",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"deleteEducationInfo",
+										":educationSSkey"
+									],
+									"variable": [
+										{
+											"key": "educationSSkey",
+											"value": "temp-15ea2ea6-32fd-4144-bb4c-1bdf5aea8fe1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Job Experience",
+					"item": [
+						{
+							"name": "GET Job Experience",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "Auth-Third-Party-Token",
+										"value": "{{THIRD_PARTY_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "{{SMARTPASS_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchJobExperience",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchJobExperience"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Job Experience",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "{{SMARTPASS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "Auth-Third-Party-Token",
+										"value": "{{THIRD_PARTY_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"seniorityLevelId\": 101033,\n    \"primaryJobRole\": \"Human Resources\",\n    \"entityIndustryId\": 100967,\n    \"entitySectorId\": 1406,\n    \"workTypeId\": 100732,\n    \"workModeId\": 100720,\n    \"entityCountryId\": 100071,\n    \"startDate\": \"2019-01-01\",\n    \"otherEntity\": \"Wholeness Healthcare\",\n    \"jobTitleId\": 104076,\n    \"endDate\": \"2022-07-31\",\n    \"experienceSSkey\": \"temp-9516b3b7-0e01-4f55-954f-a34da231681d\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveJobExperience",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveJobExperience"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "DELETE Job Experience",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parseCVSSKey",
+										"value": "c59ca171-9b4c-4a28-bc72-862e00e70a06",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/deleteJobExperience/:experienceSSKey",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"deleteJobExperience",
+										":experienceSSKey"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": "",
+											"disabled": true
+										}
+									],
+									"variable": [
+										{
+											"key": "experienceSSKey",
+											"value": "213e2810-3a7e-4e1f-9903-67fc6f8dbe8f"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Residence Info",
+					"item": [
+						{
+							"name": "GET Residence Info",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchResidenceInfo",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchResidenceInfo"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Residence Info",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "{{SMARTPASS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "Auth-Third-Party-Token",
+										"value": "{{THIRD_PARTY_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"countryId\": 100158,\n    \"emirateId\": 100278,\n    \"cityId\": 100325\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveResidenceInfo",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveResidenceInfo"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Skills",
+					"item": [
+						{
+							"name": "GET Skills",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchSkills",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchSkills"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Skills",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"skillIds\": [\n    106461\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveSkills",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveSkills"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Eligibility",
+					"item": [
+						{
+							"name": "GET Eligibility",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchEligibility",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchEligibility"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Full Time Student",
+					"item": [
+						{
+							"name": "PUT Update Full Time Student Status",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"isFullTimeStudent\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveFulltimeStudent",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveFulltimeStudent"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Job Experience Overview",
+					"item": [
+						{
+							"name": "PUT Update Job Experience Overview",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"cvSSKey\": \"e149378d-f836-4662-a2e5-4ae3eecf9ea8\",\n\n    \"isCVDataExtractionRequired\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveJobExperienceOverview",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveJobExperienceOverview"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Job Preference",
+					"item": [
+						{
+							"name": "GET Job Preference",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchJobPreference",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchJobPreference"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Job Preference",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{auth_token}}"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"jobTitleId\": 103192,\n    \"entitySectorIds\": [\n        1403,\n        1402,\n        1405,\n        1401,\n        1404,\n        1406\n    ],\n    \"isWillingtoTravel\": true,\n    \"willingToLearnNewSkillsId\": 100692,\n    \"availableStartDate\": \"2025-06-30\",\n    \"cityIds\": [\n        100325\n    ],\n    \"industryIds\": [\n        100957\n    ],\n    \"shiftIds\": [\n        100663\n    ],\n    \"workModeIds\": [\n        100722,\n        100720,\n        100721\n    ],\n    \"workTypeIds\": [\n        100734,\n        100732,\n        100733\n    ],\n    \"isMilitaryRelatedJob\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveJobPreference",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveJobPreference"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Languages",
+					"item": [
+						{
+							"name": "GET Languages",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchLanguages",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchLanguages"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Save Languages",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "0e33987a-4c1c-437b-97a4-fed00debc7ed",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"languageId\": 100594,\n    \"levelId\": 100703,\n    \"hasCertificate\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveLanguage",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveLanguage"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "DELETE Language",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "osuid",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "0e33987a-4c1c-437b-97a4-fed00debc7ed",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/deleteLanguage/temp-e78f4466-fdf5-40c3-911e-81668c633694",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"deleteLanguage",
+										"temp-e78f4466-fdf5-40c3-911e-81668c633694"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Personal Info",
+					"item": [
+						{
+							"name": "GET Personal Info",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text",
+										"disabled": true
+									},
+									{
+										"key": "Auth-Third-Party-Token",
+										"value": "{{THIRD_PARTY_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "{{SMARTPASS_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchPersonalInfo",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchPersonalInfo"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PUT Update Personal Info",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "{{SMARTPASS_TOKEN}}"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text",
+										"disabled": true
+									},
+									{
+										"key": "Auth-Third-Party-Token",
+										"value": "{{THIRD_PARTY_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n\"aboutMe\": \"Human Resources Generalist with 6+ years of experience assisting with and fulfilling organization staffing needs and requirements. A proven track record of using my excellent personal, communication and organization skills to lead and improve HR departments, recruit excellent personnel, and improve department efficiencies. Team player with excellent communication skills, high quality of work, driven and highly self-motivated. Strong negotiating skills and business acumen and able to work independently.\",\n\"familyBookId\": \"345471\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/savePersonalInfo",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"savePersonalInfo"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "parsedCVResult",
+					"item": [
+						{
+							"name": "parsedCVResult",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "documentType",
+										"value": "<long>",
+										"description": "(Required) "
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/fetchParsedCVResult",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"fetchParsedCVResult"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "documentType",
+												"value": "<long>",
+												"description": "(Required) "
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/download?certificate_SSKey=",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"download"
+											],
+											"query": [
+												{
+													"key": "certificate_SSKey",
+													"value": "",
+													"description": "(Required) "
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"data\": \"<string>\",\n  \"errors\": [\n    {\n      \"code\": \"<long>\",\n      \"descriptionEn\": \"\",\n      \"descriptionAr\": \"\",\n      \"details\": \"\",\n      \"validationErrors\": [\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        },\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        }\n      ]\n    },\n    {\n      \"code\": \"<long>\",\n      \"descriptionEn\": \"\",\n      \"descriptionAr\": \"\",\n      \"details\": \"\",\n      \"validationErrors\": [\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        },\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        }\n      ]\n    }\n  ],\n  \"success\": \"<boolean>\"\n}"
+								}
+							]
+						},
+						{
+							"name": "discardParsedCVResult",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "documentType",
+										"value": "<long>",
+										"description": "(Required) "
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "OSUID",
+										"value": "{{OSUID_ACCESS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/discardParsedCVResult",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"discardParsedCVResult"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "documentType",
+												"value": "<long>",
+												"description": "(Required) "
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/download?certificate_SSKey=",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"download"
+											],
+											"query": [
+												{
+													"key": "certificate_SSKey",
+													"value": "",
+													"description": "(Required) "
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"data\": \"<string>\",\n  \"errors\": [\n    {\n      \"code\": \"<long>\",\n      \"descriptionEn\": \"\",\n      \"descriptionAr\": \"\",\n      \"details\": \"\",\n      \"validationErrors\": [\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        },\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        }\n      ]\n    },\n    {\n      \"code\": \"<long>\",\n      \"descriptionEn\": \"\",\n      \"descriptionAr\": \"\",\n      \"details\": \"\",\n      \"validationErrors\": [\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        },\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        }\n      ]\n    }\n  ],\n  \"success\": \"<boolean>\"\n}"
+								}
+							]
+						},
+						{
+							"name": "saveParsedCVResult",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "documentType",
+										"value": "<long>",
+										"description": "(Required) "
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "x-Gateway-APIKey",
+										"value": "{{API_GATEWAY_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "parsedcvsskey",
+										"value": "{{PARSED_CV_SS_KEY}}",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "{{SMARTPASS_TOKEN}}",
+										"type": "text"
+									},
+									{
+										"key": "Auth-Third-Party-Token",
+										"value": "{{THIRD_PARTY_TOKEN}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{UEP_ADU_BASE_URL}}/profile/v1/saveParsedCVResult",
+									"host": [
+										"{{UEP_ADU_BASE_URL}}"
+									],
+									"path": [
+										"profile",
+										"v1",
+										"saveParsedCVResult"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "documentType",
+												"value": "<long>",
+												"description": "(Required) "
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/download?certificate_SSKey=",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"download"
+											],
+											"query": [
+												{
+													"key": "certificate_SSKey",
+													"value": "",
+													"description": "(Required) "
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"data\": \"<string>\",\n  \"errors\": [\n    {\n      \"code\": \"<long>\",\n      \"descriptionEn\": \"\",\n      \"descriptionAr\": \"\",\n      \"details\": \"\",\n      \"validationErrors\": [\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        },\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        }\n      ]\n    },\n    {\n      \"code\": \"<long>\",\n      \"descriptionEn\": \"\",\n      \"descriptionAr\": \"\",\n      \"details\": \"\",\n      \"validationErrors\": [\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        },\n        {\n          \"attributeName\": \"\",\n          \"errorDescriptionEn\": \"\",\n          \"errorDescriptionAr\": \"\"\n        }\n      ]\n    }\n  ],\n  \"success\": \"<boolean>\"\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Get Access Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let response = pm.response.json();",
+									"pm.environment.set('OSUID_ACCESS_TOKEN', response.data.osuid);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							},
+							{
+								"key": "Auth-Third-Party-Token",
+								"value": "{{THIRD_PARTY_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{SMARTPASS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/auth/v1/fetchAccessToken",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"auth",
+								"v1",
+								"fetchAccessToken"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create/Update User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{SMARTPASS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "Auth-Third-Party-Token",
+								"value": "{{THIRD_PARTY_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/auth/v1/saveUser",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"auth",
+								"v1",
+								"saveUser"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Interview",
+			"item": [
+				{
+					"name": "Fetch Interviews",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "OSUID",
+								"value": "{{OSUID_ACCESS_TOKEN}}",
+								"type": "text"
+							},
+							{
+								"key": "x-Gateway-APIKey",
+								"value": "{{API_GATEWAY_KEY}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"jobSSKey\": \"1bda1094-670d-4112-b0f7-ca1c33eccbe2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{UEP_ADU_BASE_URL}}/interview/v1/fetchInterviews",
+							"host": [
+								"{{UEP_ADU_BASE_URL}}"
+							],
+							"path": [
+								"interview",
+								"v1",
+								"fetchInterviews"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Health Check",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-Gateway-APIKey",
+						"value": "{{API_GATEWAY_KEY}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{UEP_ADU_BASE_URL}}/health",
+					"host": [
+						"{{UEP_ADU_BASE_URL}}"
+					],
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "A JSON object of ???",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n \"status\": \"<string>\",\n \"message\": \"<string>\",\n \"error\": \"<object>\"\n}"
+				}
+			]
+		}
+	]
+}

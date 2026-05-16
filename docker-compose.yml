@@ -1,0 +1,33 @@
+version: '3.6'
+
+services:
+  ms:
+    build:
+     context: .
+    ports:
+      - '${PORT}:${PORT}'
+    env_file:
+      - .env
+    volumes:
+      - ./src:/usr/app/src
+    logging:
+      driver: gelf
+      options:
+        gelf-address: ${LOGSTASH_GELF_HOST}:${LOGSTASH_GELF_PORT}
+        tag: "main_instance"
+  docs:
+    image: swaggerapi/swagger-ui
+    ports:
+      - '${SWAGGER_PORT}:8080'
+    environment:
+      - SWAGGER_JSON=/app/swagger.json
+    volumes:
+      - ./swagger.json:/app/swagger.json
+  elk:
+    build: elk
+    restart: always
+    environment:
+      - TZ=${TIME_ZONE}
+    ports:
+      - 5601:5601
+      - '${LOGSTASH_GELF_PORT}:${LOGSTASH_GELF_PORT}/udp'

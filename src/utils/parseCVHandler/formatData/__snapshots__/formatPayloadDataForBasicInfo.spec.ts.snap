@@ -1,0 +1,113 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`formatPayloadDataForBasicInfo should format paylaod data when personalPhoto is falsy value 1`] = `
+{
+  "aboutMe": "Over 8+ years of experience in app development industry. Have been known for wearing multiple hats during my career growth ranging from a Head of Tech, Product Manager to Engineering manager. Have been heading a talented pool of developers based in India and UK. Managed projects for client Adidas, WHotel, Canon, EPSON, BAT, Argos, Samsung, Vita Coco, ABB, Phillips, Oracle, cab:app.",
+  "dateOfBirth": "2001-01-12",
+  "emiratesId": "784198534567893",
+  "familyBookId": "",
+  "firstName": {
+    "ar": "بيتر",
+    "en": "Peter",
+  },
+  "fullName": {
+    "ar": "بيتر كولمان",
+    "en": "Peter Coleman",
+  },
+  "gender": {
+    "ar": "ذكر",
+    "en": "Male",
+  },
+  "genderId": 100000,
+  "isSavedToDB": true,
+  "lastName": {
+    "ar": "",
+    "en": "",
+  },
+  "latestJobTitle": {
+    "ar": "",
+    "en": "",
+  },
+  "personalPhoto": {
+    "fileId": "",
+    "fileName": "",
+    "fileSSKey": "",
+    "size": 0,
+  },
+  "profileBuilderStatus": {
+    "additionalInfoStep": false,
+    "certificationStep": false,
+    "contactInfoStep": false,
+    "educationStep": false,
+    "experienceStep": false,
+    "jobPreferenceStep": false,
+    "languageInfoStep": false,
+    "personalStep": false,
+    "recentJobTitle": false,
+    "residenceInfoStep": false,
+    "skillsStep": false,
+  },
+  "profileCompletionPercent": 0,
+  "yearsOfExperience": {
+    "ar": "",
+    "en": "",
+    "id": 0,
+  },
+}
+`;
+
+exports[`formatPayloadDataForBasicInfo should format personalPhoto when it is an object 1`] = `
+{
+  "aboutMe": "This is dummy about me",
+  "dateOfBirth": "2001-01-12",
+  "emiratesId": "784198534567893",
+  "familyBookId": "",
+  "firstName": {
+    "ar": "بيتر",
+    "en": "Peter",
+  },
+  "fullName": {
+    "ar": "بيتر كولمان",
+    "en": "Peter Coleman",
+  },
+  "gender": {
+    "ar": "ذكر",
+    "en": "Male",
+  },
+  "genderId": 100000,
+  "isSavedToDB": true,
+  "lastName": {
+    "ar": "",
+    "en": "",
+  },
+  "latestJobTitle": {
+    "ar": "",
+    "en": "",
+  },
+  "personalPhoto": {
+    "fileId": "",
+    "fileName": "",
+    "fileSSKey": "",
+    "size": 0,
+  },
+  "profileBuilderStatus": {
+    "additionalInfoStep": false,
+    "certificationStep": false,
+    "contactInfoStep": false,
+    "educationStep": false,
+    "experienceStep": false,
+    "jobPreferenceStep": false,
+    "languageInfoStep": false,
+    "personalStep": false,
+    "recentJobTitle": false,
+    "residenceInfoStep": false,
+    "skillsStep": false,
+  },
+  "profileCompletionPercent": 0,
+  "yearsOfExperience": {
+    "ar": "",
+    "en": "",
+    "id": 0,
+  },
+}
+`;

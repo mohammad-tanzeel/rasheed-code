@@ -1,0 +1,35 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`formatPayloadDataForAdditionalInfo should format additional info 1`] = `
+{
+  "drivingLicenseTypeID": 100007,
+  "isEligibleForSSA": false,
+  "isInterestedInJobs": true,
+  "isPOD": false,
+  "isStayUpdatedWithJobs": true,
+  "jobSearchDurationID": 100694,
+  "maritalStatusID": 100003,
+  "militaryServiceGradeID": 100674,
+  "nationalServiceEvidenceDocSSKey": {
+    "documentTypeId": 2507,
+    "fileId": "865b45f1-7cbb-4d8b-acf4-dd6495e6337f",
+    "fileName": "no_experience_cv.pdf",
+    "fileSSKey": "865b45f1-7cbb-4d8b-acf4-dd6495e6337f",
+    "fileType": "application/pdf",
+    "size": 2664,
+  },
+  "nationalServiceStatus": {
+    "grade": {},
+    "gradeId": 100674,
+    "nationalServiceEvidenceDoc": {},
+    "status": {},
+    "statusId": 100670,
+  },
+  "nationalServiceStatusID": 100670,
+  "numberOfDependents": 2,
+  "preferredComChannelIds": [
+    100739,
+    100741,
+  ],
+}
+`;

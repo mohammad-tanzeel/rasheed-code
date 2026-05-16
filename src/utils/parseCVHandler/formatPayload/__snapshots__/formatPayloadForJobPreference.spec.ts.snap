@@ -1,0 +1,52 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`formatPayloadForJobPreference when data not saved should return data, when no job preference data exhist 1`] = `
+{
+  "isMilitaryRelatedJob": false,
+  "isWillingtoTravel": true,
+  "otherJobTitles": [
+    "Job Title 1",
+  ],
+  "willingToLearnNewSkillsId": 0,
+}
+`;
+
+exports[`formatPayloadForJobPreference when data not saved should return valid payload, when data not saved 1`] = `
+{
+  "availableStartDate": "2025-08-31",
+  "cityIds": [
+    100286,
+    100293,
+    100344,
+  ],
+  "entitySectorIds": [
+    1404,
+    1406,
+    1403,
+  ],
+  "height": 150,
+  "industryIds": [
+    100961,
+    100963,
+  ],
+  "isMilitaryRelatedJob": true,
+  "isWillingtoTravel": false,
+  "jobTitleId": 10,
+  "shiftIds": [
+    100663,
+    100666,
+    100665,
+  ],
+  "weight": 60,
+  "willingToLearnNewSkillsId": 100692,
+  "workModeIds": [
+    100722,
+    100720,
+    100721,
+  ],
+  "workTypeIds": [
+    100734,
+    100732,
+  ],
+}
+`;

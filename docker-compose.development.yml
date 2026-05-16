@@ -1,0 +1,14 @@
+version: '2.1'                              
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.development
+    restart: always
+    volumes:
+      - ./src:/usr/app/src
+      - ./public:/usr/app/public
+    ports:
+      - 3000:80 # this you need to chaneg with ports you would like to use
+    env_file:
+      - .env # you can create this or you can pass any env you want

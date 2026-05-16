@@ -1,0 +1,135 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`fetchHandler should return data from IO Memory for multiple records 1`] = `
+{
+  "items": [],
+  "validationErrors": {
+    "education": {
+      "temp-cdf94046-d72f-42c5-99f5-a5e9dc5b5d63": {
+        "certificationCopySSKey": "msgRequired",
+        "institution": "msgRequired",
+        "score": "msgRequired",
+      },
+      "temp-f7ed0cea-a8b4-4df4-85b2-5d25429cd55a": {
+        "certificationCopySSKey": "msgRequired",
+        "institution": "msgRequired",
+        "score": "msgRequired",
+      },
+    },
+    "jobExperience": {
+      "temp-123": {
+        "endDate": "msgRequired",
+      },
+    },
+  },
+}
+`;
+
+exports[`fetchHandler should return data from IO Memory for single records 1`] = `
+{
+  "aboutMe": "Over 8+ years of experience in app development industry. Have been known for wearing multiple hats during my career growth ranging from a Head of Tech, Product Manager to Engineering manager. Have been heading a talented pool of developers based in India and UK. Managed projects for client Adidas, WHotel, Canon, EPSON, BAT, Argos, Samsung, Vita Coco, ABB, Phillips, Oracle, cab:app.",
+  "dateOfBirth": "1984-11-01",
+  "emiratesId": "784199789395571",
+  "familyBookId": "1234",
+  "firstName": {
+    "ar": "احمد",
+    "en": "Ahmed",
+  },
+  "fullName": {
+    "ar": "احمد  ",
+    "en": "Ahmed Majid",
+  },
+  "gender": {
+    "ar": "ذكر",
+    "en": "Male",
+  },
+  "genderId": 100000,
+  "isAboutMeModified": false,
+  "isFamilyBookIdeModified": false,
+  "isPersonalPhotoModified": false,
+  "isSavedToDB": false,
+  "lastName": {
+    "ar": "",
+    "en": "",
+  },
+  "latestJobTitle": {
+    "ar": "مطور برمجيات / مطورة برمجيات",
+    "en": "software developer",
+  },
+  "personalPhoto": {
+    "fileId": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+    "fileName": "35_x_40.jpg",
+    "fileSSKey": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+    "size": 129921,
+  },
+  "profileBuilderStatus": {
+    "additionalInfoStep": true,
+    "certificationStep": true,
+    "contactInfoStep": true,
+    "educationStep": true,
+    "experienceStep": true,
+    "jobPreferenceStep": true,
+    "languageInfoStep": true,
+    "personalStep": true,
+    "recentJobTitle": true,
+    "residenceInfoStep": true,
+    "skillsStep": true,
+  },
+  "profileCompletionPercent": 100,
+  "validationErrors": {
+    "education": {
+      "temp-cdf94046-d72f-42c5-99f5-a5e9dc5b5d63": {
+        "certificationCopySSKey": "msgRequired",
+        "institution": "msgRequired",
+        "score": "msgRequired",
+      },
+      "temp-f7ed0cea-a8b4-4df4-85b2-5d25429cd55a": {
+        "certificationCopySSKey": "msgRequired",
+        "institution": "msgRequired",
+        "score": "msgRequired",
+      },
+    },
+    "jobExperience": {
+      "temp-123": {
+        "endDate": "msgRequired",
+      },
+    },
+  },
+  "yearsOfExperience": {
+    "ar": "15",
+    "en": "15",
+    "id": 1315,
+  },
+}
+`;
+
+exports[`fetchHandler should return data from IO Memory for single records with isModifiedFlag 1`] = `
+{
+  "email": "sandhya.venugopal@dge.gov.ae",
+  "isLinkedInUrlModified": false,
+  "isPhone2Modified": true,
+  "isSavedToDB": false,
+  "linkedInUrl": "",
+  "phone1": "+971567755340",
+  "phone2": "+971525676543",
+  "validationErrors": {
+    "education": {
+      "temp-cdf94046-d72f-42c5-99f5-a5e9dc5b5d63": {
+        "certificationCopySSKey": "msgRequired",
+        "institution": "msgRequired",
+        "score": "msgRequired",
+      },
+      "temp-f7ed0cea-a8b4-4df4-85b2-5d25429cd55a": {
+        "certificationCopySSKey": "msgRequired",
+        "institution": "msgRequired",
+        "score": "msgRequired",
+      },
+    },
+    "jobExperience": {
+      "temp-123": {
+        "endDate": "msgRequired",
+      },
+    },
+  },
+}
+`;

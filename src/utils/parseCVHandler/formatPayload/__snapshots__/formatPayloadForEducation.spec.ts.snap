@@ -1,0 +1,33 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`formatPayloadForEducation when data not saved should return data,  specializationId and otherInstitute is set 1`] = `
+{
+  "certificationCopySSKey": "e1e0e28c-4b9e-413c-8bfe-17ae64834577",
+  "countryOfEducation": 100110,
+  "educationLevelId": 100785,
+  "extracurricularDetails": "123",
+  "fieldOfStudy": 118261,
+  "gradingSystem": 100570,
+  "graduationDate": "2025-08-07",
+  "institution": 118390,
+  "otherInstitute": "Sample Institute",
+  "scholarshipDetails": "123",
+  "score": "78",
+  "specialization": 10,
+}
+`;
+
+exports[`formatPayloadForEducation when data not saved should return data,  with default payload 1`] = `
+{
+  "certificationCopySSKey": "e1e0e28c-4b9e-413c-8bfe-17ae64834577",
+  "countryOfEducation": 100110,
+  "educationLevelId": 100785,
+  "extracurricularDetails": "123",
+  "fieldOfStudy": 118261,
+  "gradingSystem": 100570,
+  "graduationDate": "2025-08-07",
+  "institution": 118390,
+  "scholarshipDetails": "123",
+  "score": "78",
+}
+`;

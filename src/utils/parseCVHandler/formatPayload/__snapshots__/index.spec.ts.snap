@@ -1,0 +1,32 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`parseCVHandler/formatPayload formatPayloadForCVParsing should format additional info section correctly 1`] = `
+{
+  "disabilityTypeIds": undefined,
+  "drivingLicenseTypeID": 3,
+  "isEligibleForSSA": true,
+  "isInterestedInJobs": true,
+  "isPOD": true,
+  "isStayUpdatedWithJobs": true,
+  "jobSearchDurationID": 4,
+  "maritalStatusID": 1,
+  "militaryServiceGradeID": 2,
+  "nationalServiceEvidenceDocSSKey": "doc123",
+  "nationalServiceStatusID": 1,
+  "numberOfDependents": 2,
+  "podCardNumber": "POD123",
+  "preferredComChannelIds": [],
+}
+`;
+
+exports[`parseCVHandler/formatPayload formatPayloadForCVParsing should format experience section correctly when CV 1`] = `
+{
+  "hasExperience": false,
+}
+`;
+
+exports[`parseCVHandler/formatPayload formatPayloadForCVParsing should format experience section correctly when no experience 1`] = `
+{
+  "hasExperience": false,
+}
+`;

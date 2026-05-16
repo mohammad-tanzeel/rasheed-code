@@ -1,0 +1,281 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`saveHandler should return data  for personalInfo 1`] = `
+{
+  "aboutMe": "Mock About Me",
+  "dateOfBirth": "1984-11-01",
+  "emiratesId": "784199789395571",
+  "familyBookId": "5678",
+  "firstName": {
+    "ar": "احمد",
+    "en": "Ahmed",
+  },
+  "fullName": {
+    "ar": "احمد  ",
+    "en": "Ahmed Majid",
+  },
+  "gender": {
+    "ar": "ذكر",
+    "en": "Male",
+  },
+  "genderId": 100000,
+  "isSavedToDB": false,
+  "lastName": {
+    "ar": "",
+    "en": "",
+  },
+  "latestJobTitle": {
+    "ar": "مطور برمجيات / مطورة برمجيات",
+    "en": "software developer",
+  },
+  "personalPhoto": {
+    "documentTypeId": 2504,
+    "fileId": "mock-file-id",
+    "fileName": "mockFileName.png",
+    "fileSSKey": "mock-file-ss-key",
+    "fileType": "image/png",
+    "size": 206098,
+  },
+  "profileBuilderStatus": {
+    "additionalInfoStep": true,
+    "certificationStep": true,
+    "contactInfoStep": true,
+    "educationStep": true,
+    "experienceStep": true,
+    "jobPreferenceStep": true,
+    "languageInfoStep": true,
+    "personalStep": true,
+    "recentJobTitle": true,
+    "residenceInfoStep": true,
+    "skillsStep": true,
+  },
+  "profileCompletionPercent": 100,
+  "yearsOfExperience": {
+    "ar": "15",
+    "en": "15",
+    "id": 1315,
+  },
+}
+`;
+
+exports[`saveHandler should return data  for personalInfo when abmout me is updated 1`] = `
+{
+  "aboutMe": "Mock About Me",
+  "dateOfBirth": "1984-11-01",
+  "emiratesId": "784199789395571",
+  "familyBookId": "5678",
+  "firstName": {
+    "ar": "احمد",
+    "en": "Ahmed",
+  },
+  "fullName": {
+    "ar": "احمد  ",
+    "en": "Ahmed Majid",
+  },
+  "gender": {
+    "ar": "ذكر",
+    "en": "Male",
+  },
+  "genderId": 100000,
+  "isSavedToDB": false,
+  "lastName": {
+    "ar": "",
+    "en": "",
+  },
+  "latestJobTitle": {
+    "ar": "مطور برمجيات / مطورة برمجيات",
+    "en": "software developer",
+  },
+  "personalPhoto": {
+    "fileId": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+    "fileName": "35_x_40.jpg",
+    "fileSSKey": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+    "size": 129921,
+  },
+  "profileBuilderStatus": {
+    "additionalInfoStep": true,
+    "certificationStep": true,
+    "contactInfoStep": true,
+    "educationStep": true,
+    "experienceStep": true,
+    "jobPreferenceStep": true,
+    "languageInfoStep": true,
+    "personalStep": true,
+    "recentJobTitle": true,
+    "residenceInfoStep": true,
+    "skillsStep": true,
+  },
+  "profileCompletionPercent": 100,
+  "yearsOfExperience": {
+    "ar": "15",
+    "en": "15",
+    "id": 1315,
+  },
+}
+`;
+
+exports[`saveHandler should return data  for saveAdditionalInformation 1`] = `
+{
+  "disabilityType": {
+    "ar": "Disablity Type 1 AR",
+    "en": "Disablity Type 1 EN",
+  },
+  "disabilityTypeIds": [
+    100752,
+  ],
+  "drivingLicenseType": {
+    "ar": "Driving License AR",
+    "en": "Driving License EN",
+  },
+  "drivingLicenseTypeID": 100009,
+  "drivingLicenseTypeId": 100009,
+  "isEligibleForSSA": true,
+  "isInterestedInJobs": true,
+  "isPOD": true,
+  "isSavedToDB": false,
+  "isSsaEligibility": true,
+  "isStayUpdatedWithJobs": true,
+  "jobSearchDuration": {
+    "ar": "Country AR",
+    "en": "Country EN",
+  },
+  "jobSearchDurationID": 100696,
+  "jobSearchDurationId": 100003,
+  "maritalStatus": {
+    "ar": "Marital Status AR",
+    "en": "Marital Status EN",
+  },
+  "maritalStatusID": 100003,
+  "maritalStatusId": 100003,
+  "nationalServiceEvidenceDoc": {
+    "documentTypeId": 2507,
+    "fileId": "478f906d-b885-4663-8ab2-c52a735f44e1",
+    "fileName": "bachelor_qualifications_pdf__2_.pdf",
+    "fileSSKey": "478f906d-b885-4663-8ab2-c52a735f44e1",
+    "fileType": "application/pdf",
+    "size": 470400,
+  },
+  "nationalServiceEvidenceDocSSKey": {
+    "documentTypeId": 2507,
+    "fileId": "478f906d-b885-4663-8ab2-c52a735f44e1",
+    "fileName": "bachelor_qualifications_pdf__2_.pdf",
+    "fileSSKey": "478f906d-b885-4663-8ab2-c52a735f44e1",
+    "fileType": "application/pdf",
+    "size": 470400,
+  },
+  "nationalServiceStatus": {
+    "grade": {},
+    "gradeId": undefined,
+    "nationalServiceEvidenceDoc": {
+      "documentTypeId": 2507,
+      "fileId": "478f906d-b885-4663-8ab2-c52a735f44e1",
+      "fileName": "bachelor_qualifications_pdf__2_.pdf",
+      "fileSSKey": "478f906d-b885-4663-8ab2-c52a735f44e1",
+      "fileType": "application/pdf",
+      "size": 470400,
+    },
+    "status": {
+      "ar": "NSS AR",
+      "en": "NSS EN",
+    },
+    "statusId": 100672,
+  },
+  "nationalServiceStatusID": 100672,
+  "numberOfDependents": 2,
+  "podCardNumber": "12345",
+  "preferredComChannelIds": [
+    100741,
+    100740,
+    100739,
+  ],
+  "preferredCommunicationChannels": [
+    {
+      "channelName": {
+        "ar": "Communication Channel AR 1",
+        "en": "Communication Channel EN 1",
+      },
+      "communicationChannelId": 100741,
+    },
+    {
+      "channelName": {
+        "ar": "Communication Channel AR 2",
+        "en": "Communication Channel EN 2",
+      },
+      "communicationChannelId": 100740,
+    },
+    {
+      "channelName": {
+        "ar": "Communication Channel AR 3",
+        "en": "Communication Channel EN 3",
+      },
+      "communicationChannelId": 100739,
+    },
+  ],
+}
+`;
+
+exports[`saveHandler should return data  for saveContactInfo 1`] = `
+{
+  "email": "sandhya.venugopal@dge.gov.ae",
+  "isSavedToDB": false,
+  "linkedInUrl": "",
+  "phone1": "+971567755340",
+  "phone2": "+971526765432",
+}
+`;
+
+exports[`saveHandler should return data  for saveContactInfo 2`] = `
+{
+  "email": "sandhya.venugopal@dge.gov.ae",
+  "isSavedToDB": false,
+  "linkedInUrl": "http://wwww.linkedin.com",
+  "phone1": "+971567755340",
+  "phone2": "",
+}
+`;
+
+exports[`saveHandler should return data  for skills 1`] = `
+{
+  "isSavedToDB": false,
+  "skills": [],
+}
+`;
+
+exports[`saveHandler should return data for residenceInfo for non uae data 1`] = `
+{
+  "address": "Sample Address",
+  "country": {
+    "ar": "Country Name AR 1",
+    "en": "Country Name EN 1",
+  },
+  "countryId": 100,
+  "isSavedToDB": false,
+}
+`;
+
+exports[`saveHandler should return data for residenceInfo for uae data 1`] = `
+{
+  "address": "Sample Address",
+  "city": {
+    "ar": "City AR",
+    "en": "City EN",
+  },
+  "cityId": 100,
+  "country": {
+    "ar": "Country AR",
+    "en": "Country EN",
+  },
+  "countryId": 100,
+  "district": {
+    "ar": "District AR",
+    "en": "District EN",
+  },
+  "districtId": 100,
+  "emirate": {
+    "ar": "Emirate AR",
+    "en": "Emirate EN",
+  },
+  "emirateId": 100,
+  "isSavedToDB": false,
+}
+`;

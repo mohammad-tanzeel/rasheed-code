@@ -1,0 +1,105 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`discoverJobs should call uepRequest with correct payload and return success 1`] = `
+{
+  "data": {
+    "items": [
+      {
+        "careerLevel": {
+          "ar": "متوسط الخبرة",
+          "en": "Mid Career",
+          "id": 100992,
+        },
+        "entity": {
+          "ar": "تمكين",
+          "en": "Tamkeen",
+          "id": 101202,
+        },
+        "entityLogoSSKey": "",
+        "entitySector": {
+          "ar": "شركة قطاع خاص - إمارة أبوظبي",
+          "en": "Private company - Abu Dhabi Emirate",
+          "id": 1404,
+        },
+        "jobCities": {
+          "ar": " إمارة أبوظبي , أبو ظبي",
+          "en": " Abu Dhabi Emirate , Abu Dhabi",
+        },
+        "jobIndustry": {
+          "ar": " التعليم",
+          "en": " Education",
+        },
+        "jobSSKey": "49698ca9-7a9c-4d80-a1e9-b8ce859b614a",
+        "jobTitle": {
+          "ar": "مهندس برمجيات",
+          "en": "Software Engineer - Junior 1",
+        },
+        "vacancyType": {
+          "ar": "وظيفة",
+          "en": "Job",
+          "id": 1502,
+        },
+        "workMode": {
+          "ar": "مزيج من العمل عن بعد والعمل بالموقع",
+          "en": "Hybrid",
+          "id": 100722,
+        },
+      },
+    ],
+    "total": 1,
+  },
+  "status": "success",
+}
+`;
+
+exports[`discoverJobs should default pageNumber to 1 if not provided 1`] = `
+{
+  "data": {
+    "items": [
+      {
+        "careerLevel": {
+          "ar": "متوسط الخبرة",
+          "en": "Mid Career",
+          "id": 100992,
+        },
+        "entity": {
+          "ar": "تمكين",
+          "en": "Tamkeen",
+          "id": 101202,
+        },
+        "entityLogoSSKey": "",
+        "entitySector": {
+          "ar": "شركة قطاع خاص - إمارة أبوظبي",
+          "en": "Private company - Abu Dhabi Emirate",
+          "id": 1404,
+        },
+        "jobCities": {
+          "ar": " إمارة أبوظبي , أبو ظبي",
+          "en": " Abu Dhabi Emirate , Abu Dhabi",
+        },
+        "jobIndustry": {
+          "ar": " التعليم",
+          "en": " Education",
+        },
+        "jobSSKey": "49698ca9-7a9c-4d80-a1e9-b8ce859b614a",
+        "jobTitle": {
+          "ar": "مهندس برمجيات",
+          "en": "Software Engineer - Junior 1",
+        },
+        "vacancyType": {
+          "ar": "وظيفة",
+          "en": "Job",
+          "id": 1502,
+        },
+        "workMode": {
+          "ar": "مزيج من العمل عن بعد والعمل بالموقع",
+          "en": "Hybrid",
+          "id": 100722,
+        },
+      },
+    ],
+    "total": 1,
+  },
+  "status": "success",
+}
+`;

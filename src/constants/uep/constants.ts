@@ -1,0 +1,8 @@
+export const EMIRATI_NATIONALITY_ID = 101070;
+export const ADGE_ID = 'DGE';
+export const EDUCATION_LEVEL_ILLITERATE_ID = 100778;
+/* For Certificate Section */
+export const OTHER_CERTICATION_TITLE_ID = 118314;
+export const OTHER_INSTITUTE_ID = 118371;
+export const UAE_COUNTRY_ID = 100158;
+export const NATIONAL_SERVICE_STATUS_NOT_APPLICABLE = 100667;

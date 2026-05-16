@@ -1,0 +1,21 @@
+FROM node:20.9.0-alpine3.18
+
+# Set a working directory
+
+WORKDIR /usr/app
+
+ENV NODE_ENV=development
+
+ENV PATH ./node_modules/.bin:$PATH
+
+ENV NODE_OPTIONS=--openssl-legacy-provider
+
+# Copy application source
+
+COPY . ./
+
+# Install dependencies
+
+RUN yarn install --ignore-engines && yarn cache clean --force
+
+CMD ["yarn", "dev"]

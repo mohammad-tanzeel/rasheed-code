@@ -1,0 +1,3758 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "UEP-BACKEND-MICROSERVICE Service",
+    "description": "This service is responsible for interfacing with the UEP-BACKEND-MICROSERVICE. It provides a standard REST API interface for the application layer and ensures that all API interactions follow the standard regulations and approaches.",
+    "version": "1.0.0",
+    "x-generatedAt": 1753625178854
+  },
+  "externalDocs": {
+    "description": "API documentation reference",
+    "url": "https://confluence.tamm.abudhabi/confluence/display/MJ/UEP-BACKEND-MICROSERVICE+-+SERVICE"
+  },
+  "host": "localhost:3000",
+  "basePath": "/gateway/TammJourneyUep-backend-microservice/1.0/",
+  "schemes": [
+    "https"
+  ],
+  "servers": [
+    {
+      "url": "https://api-stg-az.tamm.abudhabi/gateway/TammJourneyUep-backend-microservice/1.0",
+      "description": "Staging server"
+    }
+  ],
+  "components": {
+    "parameters": {
+      "GatewayAPIKey": {
+        "in": "header",
+        "name": "x-Gateway-APIKey",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "API key for Gateway access"
+      },
+      "ThirdPartyToken": {
+        "in": "header",
+        "name": "Auth-Third-Party-Token",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Third-party auth token"
+      },
+      "Authorization": {
+        "in": "header",
+        "name": "Authorization",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "Bearer token"
+      }
+    },
+    "schemas": {
+      "File": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "example": "uuid-of-file"
+          },
+          "fileName": {
+            "type": "string",
+            "example": "certificate.pdf"
+          },
+          "mimeType": {
+            "type": "string",
+            "example": "application/pdf"
+          },
+          "size": {
+            "type": "integer",
+            "example": 204800
+          }
+        }
+      },
+      "UploadRequest": {
+        "type": "object",
+        "required": [
+          "documentType",
+          "fileName",
+          "fileId"
+        ],
+        "properties": {
+          "documentType": {
+            "type": "string",
+            "enum": [
+              "certificate",
+              "cv",
+              "general",
+              "user-image",
+              "national-service-evidence-doc",
+              "authorization-letter"
+            ],
+            "example": "cv"
+          },
+          "fileName": {
+            "type": "string",
+            "example": "resume.docx"
+          },
+          "fileId": {
+            "type": "string",
+            "example": "abc123"
+          }
+        }
+      },
+      "CreateNomination": {
+        "type": "object",
+        "properties": {
+          "jobSSKey": {
+            "type": "string",
+            "description": "Unique identifier for the job"
+          }
+        },
+        "required": [
+          "jobSSKey"
+        ]
+      },
+      "UpdateOfferStatusRequest": {
+        "type": "object",
+        "required": [
+          "jobOfferSSKey",
+          "isAccepted"
+        ],
+        "properties": {
+          "jobOfferSSKey": {
+            "type": "string",
+            "example": "offer-123"
+          },
+          "isAccepted": {
+            "type": "boolean",
+            "example": false
+          },
+          "rejectionReasonId": {
+            "type": "number",
+            "example": 101
+          },
+          "rejectionResonDetail": {
+            "type": "string",
+            "example": "Not interested in the role"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "isAccepted": {
+                  "const": false
+                }
+              },
+              "required": [
+                "isAccepted"
+              ]
+            },
+            "then": {
+              "required": [
+                "rejectionReasonId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "rejectionReasonId"
+              ]
+            },
+            "then": {
+              "properties": {
+                "rejectionResonDetail": {
+                  "type": "string"
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "rejectionResonDetail"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "GetOffersRequest": {
+        "type": "object",
+        "required": [
+          "jobSSKey"
+        ],
+        "properties": {
+          "page": {
+            "type": "number",
+            "default": 1,
+            "example": 1
+          },
+          "jobSSKey": {
+            "type": "string",
+            "example": "abc123"
+          }
+        }
+      },
+      "GetJobsRequest": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number",
+            "default": 1,
+            "example": 1
+          },
+          "pageSize": {
+            "type": "number",
+            "default": 10,
+            "example": 10
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "Newly",
+              "TopMatching"
+            ],
+            "default": "TopMatching",
+            "example": "TopMatching"
+          },
+          "sortType": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "default": "desc",
+            "example": "desc"
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "searchKeyword": {
+                "type": "string",
+                "example": "developer"
+              },
+              "jobTitle": {
+                "type": "string",
+                "example": "Backend Developer"
+              },
+              "vacancyTypeIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  1,
+                  2
+                ]
+              },
+              "entitySectorIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  3
+                ]
+              },
+              "entityIndustryIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  7,
+                  8
+                ]
+              },
+              "emiratesIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  2,
+                  5
+                ]
+              },
+              "jobCitiesIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  4,
+                  6
+                ]
+              },
+              "careerLevelIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  1
+                ]
+              },
+              "jobTypeIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  1,
+                  3
+                ]
+              },
+              "trainingTypeIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  2
+                ]
+              },
+              "salaryRange": {
+                "type": "number",
+                "example": 10000
+              },
+              "minMatchingScore": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100,
+                "example": 70
+              },
+              "showOnlyNominated": {
+                "type": "boolean",
+                "default": false,
+                "example": false
+              },
+              "showOnlyWishlist": {
+                "type": "boolean",
+                "default": false,
+                "example": false
+              }
+            }
+          }
+        }
+      },
+      "DiscoverJobsRequest": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number",
+            "default": 1,
+            "example": 1
+          },
+          "pageSize": {
+            "type": "number",
+            "default": 10,
+            "example": 10
+          },
+          "sortBy": {
+            "type": "string",
+            "enum": [
+              "Newly"
+            ],
+            "default": "Newly",
+            "example": "Newly"
+          },
+          "sortType": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "default": "desc",
+            "example": "desc"
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "searchKeyword": {
+                "type": "string",
+                "example": "engineer"
+              },
+              "jobTitle": {
+                "type": "string",
+                "example": "Software Engineer"
+              },
+              "vacancyTypeIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  1,
+                  2
+                ]
+              },
+              "entitySectorIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  3,
+                  5
+                ]
+              },
+              "entityIndustryIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  6,
+                  8
+                ]
+              },
+              "emiratesIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  1,
+                  4
+                ]
+              },
+              "jobCitiesIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  2,
+                  3
+                ]
+              },
+              "careerLevelIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  1,
+                  2
+                ]
+              },
+              "jobTypeIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  1,
+                  3
+                ]
+              },
+              "trainingTypeIds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  5
+                ]
+              },
+              "salaryRange": {
+                "type": "number",
+                "example": 15000
+              },
+              "minMatchingScore": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100,
+                "example": 85
+              },
+              "showOnlyNominated": {
+                "type": "boolean",
+                "default": false,
+                "example": false
+              },
+              "showOnlyWishlist": {
+                "type": "boolean",
+                "default": false,
+                "example": false
+              }
+            }
+          }
+        }
+      },
+      "UpdateContactInfo": {
+        "type": "object",
+        "properties": {
+          "phone2": {
+            "type": "string",
+            "nullable": true,
+            "example": ""
+          },
+          "linkedInUrl": {
+            "type": "string",
+            "nullable": true,
+            "pattern": "^https://(www\\.)?linkedin\\.com/in/[A-z0-9_-]+/?$",
+            "example": "https://www.linkedin.com/in/example-profile"
+          }
+        }
+      },
+      "UpdateHasCertificateStatus": {
+        "type": "object",
+        "required": [
+          "hasCertificate"
+        ],
+        "properties": {
+          "hasCertificate": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "DeleteCertificate": {
+        "type": "object",
+        "required": [
+          "certificateSSKey"
+        ],
+        "properties": {
+          "certificateSSKey": {
+            "type": "string",
+            "example": "cert-12345-sskey"
+          }
+        }
+      },
+      "UpdateCertificate": {
+        "type": "object",
+        "required": [
+          "certificationTitleID",
+          "certificationTypeID",
+          "completionDate",
+          "doesThisCertificateExpire",
+          "instituteID",
+          "countryID",
+          "certificationCopyDocumentSSKey"
+        ],
+        "properties": {
+          "certificateSSKey": {
+            "type": "string",
+            "example": "abc123-sskey"
+          },
+          "certificationTitleID": {
+            "type": "number",
+            "example": 101
+          },
+          "otherCertificationTitle": {
+            "type": "string",
+            "example": "Cloud Computing Specialist"
+          },
+          "certificationTypeID": {
+            "type": "number",
+            "example": 2
+          },
+          "completionDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2024-12-01"
+          },
+          "doesThisCertificateExpire": {
+            "type": "boolean",
+            "example": true
+          },
+          "expiryDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-12-01"
+          },
+          "certificateScore": {
+            "type": "string",
+            "example": "A+"
+          },
+          "instituteID": {
+            "type": "number",
+            "example": 3
+          },
+          "otherInstitute": {
+            "type": "string",
+            "example": "MIT"
+          },
+          "countryID": {
+            "type": "number",
+            "example": 231
+          },
+          "certificationCopyDocumentSSKey": {
+            "type": "string",
+            "example": "doc-4567-sskey"
+          }
+        }
+      },
+      "UpdateAdditionalInformation": {
+        "type": "object",
+        "required": [
+          "maritalStatusID",
+          "numberOfDependents",
+          "nationalServiceStatusID",
+          "drivingLicenseTypeID",
+          "isEligibleForSSA",
+          "jobSearchDurationID",
+          "isStayUpdatedWithJobs",
+          "preferredComChannelIds",
+          "isInterestedInJobs"
+        ],
+        "properties": {
+          "maritalStatusID": {
+            "type": "number",
+            "example": 1
+          },
+          "numberOfDependents": {
+            "type": "number",
+            "example": 2
+          },
+          "nationalServiceStatusID": {
+            "type": "number",
+            "example": 3
+          },
+          "militaryServiceGradeID": {
+            "type": "number",
+            "example": 2
+          },
+          "nationalServiceEvidenceDocSSKey": {
+            "type": "string",
+            "example": "abc123-sskey"
+          },
+          "drivingLicenseTypeID": {
+            "type": "number",
+            "example": 4
+          },
+          "isPOD": {
+            "type": "boolean",
+            "example": true
+          },
+          "podCardNumber": {
+            "type": "string",
+            "example": "POD-56789"
+          },
+          "isEligibleForSSA": {
+            "type": "boolean",
+            "example": true
+          },
+          "jobSearchDurationID": {
+            "type": "number",
+            "example": 5
+          },
+          "isStayUpdatedWithJobs": {
+            "type": "boolean",
+            "example": false
+          },
+          "disabilityTypeIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "example": [
+              1,
+              2
+            ]
+          },
+          "preferredComChannelIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "example": [
+              1,
+              3
+            ]
+          },
+          "isInterestedInJobs": {
+            "type": "boolean",
+            "example": true
+          },
+          "notApplicableReason": {
+            "type": "string",
+            "example": "Not applicable due to personal reasons"
+          }
+        }
+      },
+      "UpdateEducationInfo": {
+        "type": "object",
+        "required": [
+          "educationLevelId"
+        ],
+        "properties": {
+          "educationSSKey": {
+            "type": "string",
+            "description": "Optional internal key"
+          },
+          "educationLevelId": {
+            "type": "integer",
+            "example": 100788,
+            "description": "Required. Must not be 0."
+          },
+          "degree": {
+            "type": "integer",
+            "example": 118259,
+            "description": "Required. Must not be 0."
+          },
+          "fieldOfStudy": {
+            "type": "integer",
+            "example": 118261,
+            "description": "Required unless educationLevelId is 100788 (Illiterate)"
+          },
+          "specialization": {
+            "type": "integer",
+            "example": 12345,
+            "description": "Optional specialization ID"
+          },
+          "countryOfEducation": {
+            "type": "integer",
+            "example": 100110,
+            "description": "Required unless educationLevelId is 100788"
+          },
+          "institution": {
+            "type": "integer",
+            "example": 118240,
+            "description": "Required unless educationLevelId is 100788"
+          },
+          "graduationDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2025-05-15",
+            "description": "Required unless educationLevelId is 100788"
+          },
+          "gradingSystem": {
+            "type": "integer",
+            "example": 100570,
+            "description": "Required unless educationLevelId is 100788"
+          },
+          "score": {
+            "type": "string",
+            "example": "3.8",
+            "description": "Required unless educationLevelId is 100788"
+          },
+          "certificationCopySSKey": {
+            "description": "Required unless educationLevelId is 100788. Can be a string or file object.",
+            "oneOf": [
+              {
+                "type": "string",
+                "example": "file-uuid-key"
+              },
+              {
+                "$ref": "#/components/schemas/File"
+              }
+            ]
+          },
+          "scholarshipDetails": {
+            "type": "string",
+            "example": "",
+            "description": "Optional. Can be empty string."
+          },
+          "extracurricularDetails": {
+            "type": "string",
+            "example": "",
+            "description": "Optional. Can be empty string."
+          },
+          "otherInstitute": {
+            "type": "string",
+            "example": "Other Institute Name",
+            "description": "Optional"
+          }
+        },
+        "description": "When educationLevelId is 100788 (Illiterate), only educationLevelId should be provided. All other fields will cause validation errors if present."
+      }
+    },
+    "DeleteEducationInfo": {
+      "type": "object",
+      "required": [
+        "educationSSKey"
+      ],
+      "properties": {
+        "educationSSKey": {
+          "type": "string",
+          "example": "edu-sskey-123"
+        }
+      }
+    },
+    "UpdateJobExperience": {
+      "type": "object",
+      "description": "Either `hasExperience` or `jobExperience` must be provided (mutually exclusive).",
+      "oneOf": [
+        {
+          "required": [
+            "hasExperience"
+          ]
+        },
+        {
+          "required": [
+            "jobExperience"
+          ]
+        }
+      ],
+      "properties": {
+        "hasExperience": {
+          "type": "boolean"
+        },
+        "jobExperience": {
+          "type": "object",
+          "description": "Must include either `jobTitleId` or `otherJobTitle` (mutually exclusive).",
+          "oneOf": [
+            {
+              "required": [
+                "jobTitleId"
+              ]
+            },
+            {
+              "required": [
+                "otherJobTitle"
+              ]
+            }
+          ],
+          "required": [
+            "seniorityLevelId",
+            "primaryJobRole",
+            "entityIndustryId",
+            "entitySectorId",
+            "workTypeId",
+            "workModeId",
+            "entityCountryId",
+            "startDate"
+          ],
+          "properties": {
+            "experienceSSkey": {
+              "type": "string"
+            },
+            "jobTitleId": {
+              "type": "integer"
+            },
+            "otherJobTitle": {
+              "type": "string"
+            },
+            "seniorityLevelId": {
+              "type": "integer",
+              "description": "msgRequired"
+            },
+            "otherSeniorityLevel": {
+              "type": "string"
+            },
+            "primaryJobRole": {
+              "type": "string",
+              "description": "msgRequired, msgNotAllowedEmpty"
+            },
+            "entityIndustryId": {
+              "type": "integer",
+              "description": "msgRequired"
+            },
+            "entitySectorId": {
+              "type": "integer",
+              "description": "msgRequired"
+            },
+            "entityId": {
+              "type": "integer"
+            },
+            "otherEntity": {
+              "type": "string"
+            },
+            "workTypeId": {
+              "type": "integer",
+              "description": "msgRequired"
+            },
+            "workModeId": {
+              "type": "integer",
+              "description": "msgRequired"
+            },
+            "entityCountryId": {
+              "type": "integer",
+              "description": "msgRequired"
+            },
+            "entityLocationEmirateId": {
+              "type": "integer"
+            },
+            "entityLocationCityId": {
+              "type": "integer"
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date",
+              "description": "Format: YYYY-MM-DD, msgRequired"
+            },
+            "endDate": {
+              "type": "string",
+              "format": "date"
+            },
+            "reasonforLeaving": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "DeleteJobExperience": {
+      "type": "object",
+      "required": [
+        "experienceSSKey"
+      ],
+      "properties": {
+        "experienceSSKey": {
+          "type": "string",
+          "example": "exp-sskey-456"
+        }
+      }
+    },
+    "UpdateJobPreference": {
+      "type": "object",
+      "required": [
+        "isWillingtoTravel",
+        "isMilitaryRelatedJob",
+        "willingToLearnNewSkillsId"
+      ],
+      "properties": {
+        "jobTitleId": {
+          "type": "number",
+          "nullable": true,
+          "example": 10
+        },
+        "otherJobTitles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "nullable": true,
+          "example": [
+            "Custom Job Title"
+          ]
+        },
+        "entitySectorIds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "nullable": true,
+          "example": [
+            1,
+            2,
+            3
+          ]
+        },
+        "isWillingtoTravel": {
+          "type": "boolean",
+          "example": true
+        },
+        "isMilitaryRelatedJob": {
+          "type": "boolean",
+          "example": false
+        },
+        "weight": {
+          "type": "number",
+          "nullable": true,
+          "example": 70
+        },
+        "height": {
+          "type": "number",
+          "nullable": true,
+          "example": 175
+        },
+        "willingToLearnNewSkillsId": {
+          "type": "number",
+          "example": 5
+        },
+        "availableStartDate": {
+          "type": "string",
+          "nullable": true,
+          "example": "2024-08-01"
+        },
+        "cityIds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "nullable": true,
+          "example": [
+            10,
+            20
+          ]
+        },
+        "industryIds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "nullable": true,
+          "example": [
+            100,
+            200
+          ]
+        },
+        "shiftIds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "nullable": true,
+          "example": [
+            1,
+            2
+          ]
+        },
+        "workModeIds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "nullable": true,
+          "example": [
+            2,
+            3
+          ]
+        },
+        "workTypeIds": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "nullable": true,
+          "example": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    "UpdateLanguage": {
+      "type": "object",
+      "required": [
+        "languageId",
+        "levelId"
+      ],
+      "properties": {
+        "languageId": {
+          "type": "number",
+          "example": 1
+        },
+        "levelId": {
+          "type": "number",
+          "example": 2
+        },
+        "hasCertificate": {
+          "type": "boolean",
+          "nullable": true,
+          "example": true
+        },
+        "tempLanguageSSKey": {
+          "type": "string",
+          "nullable": true,
+          "example": "lang-sskey-789"
+        }
+      }
+    },
+    "DeleteLanguage": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "language-sskey-123"
+        }
+      }
+    },
+    "UpdatePersonalInfo": {
+      "type": "object",
+      "properties": {
+        "aboutMe": {
+          "type": "string",
+          "example": "Passionate about tech and innovation."
+        },
+        "familyBookId": {
+          "type": "string",
+          "example": "FB123456"
+        },
+        "personalPhoto": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "example": "fileKey_or_url.jpg"
+            },
+            {
+              "$ref": "#/components/schemas/File"
+            }
+          ]
+        }
+      },
+      "required": []
+    },
+    "UpdateResidenceInfo": {
+      "type": "object",
+      "required": [
+        "countryId"
+      ],
+      "properties": {
+        "countryId": {
+          "type": "integer",
+          "minimum": 1,
+          "example": 1
+        },
+        "emirateId": {
+          "type": "integer",
+          "minimum": 1,
+          "nullable": true,
+          "example": 2
+        },
+        "cityId": {
+          "type": "integer",
+          "minimum": 1,
+          "nullable": true,
+          "example": 3
+        },
+        "districtId": {
+          "type": "integer",
+          "minimum": 1,
+          "nullable": true,
+          "example": 4
+        },
+        "address": {
+          "type": "string",
+          "example": "123 Main Street"
+        }
+      }
+    },
+    "UpdateSkills": {
+      "type": "object",
+      "properties": {
+        "skillIds": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "en",
+              "ar"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 101
+              },
+              "en": {
+                "type": "string",
+                "example": "JavaScript"
+              },
+              "ar": {
+                "type": "string",
+                "example": "جافاسكريبت"
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "UpdateFullTimeStudentStatus": {
+      "type": "object",
+      "required": [
+        "isFullTimeStudent"
+      ],
+      "properties": {
+        "isFullTimeStudent": {
+          "type": "boolean",
+          "example": true
+        }
+      }
+    },
+    "UpdateJobExperienceOverview": {
+      "type": "object",
+      "required": [
+        "cvSSKey"
+      ],
+      "properties": {
+        "cvSSKey": {
+          "type": "string",
+          "example": "cv-sskey-123"
+        },
+        "isCVDataExtractionRequired": {
+          "type": "boolean",
+          "example": false
+        }
+      }
+    },
+    "UpdateHasCertificateStatus": {
+      "type": "object",
+      "required": [
+        "hasCertificate"
+      ],
+      "properties": {
+        "hasCertificate": {
+          "type": "boolean",
+          "example": true
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/fetchAccessToken": {
+      "post": {
+        "summary": "Fetch access token",
+        "tags": [
+          "Auth"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Access token fetched successfully"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveUser": {
+      "post": {
+        "summary": "Save user details",
+        "tags": [
+          "Auth"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "User saved successfully"
+          },
+          "400": {
+            "description": "Invalid user input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/download/{fileSSkey}": {
+      "get": {
+        "summary": "Download a document by fileSSkey",
+        "tags": [
+          "Document"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          },
+          {
+            "in": "path",
+            "name": "fileSSkey",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique file key identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File downloaded successfully",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fileSSkey supplied"
+          },
+          "404": {
+            "description": "File not found"
+          }
+        }
+      }
+    },
+    "/v1/upload": {
+      "post": {
+        "summary": "Upload a document",
+        "tags": [
+          "Document"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "File uploaded successfully"
+          },
+          "400": {
+            "description": "Invalid request data"
+          }
+        }
+      }
+    },
+    "/v1/entityLogoDownload/{fileSSkey}": {
+      "get": {
+        "summary": "Download an entity logo by fileSSkey",
+        "tags": [
+          "Document"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "in": "path",
+            "name": "fileSSkey",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique file key identifier for the entity logo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entity logo downloaded successfully",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fileSSkey supplied"
+          },
+          "404": {
+            "description": "Entity logo not found"
+          }
+        }
+      }
+    },
+    "/v1/fetchInterviews": {
+      "post": {
+        "summary": "Fetch interviews for a user",
+        "tags": [
+          "Interview"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Interviews fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "interviewId": {
+                        "type": "string"
+                      },
+                      "date": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "status": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchJobs": {
+      "post": {
+        "summary": "Fetch jobs list",
+        "tags": [
+          "Jobs"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetJobsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of jobs fetched successfully"
+          },
+          "400": {
+            "description": "Invalid request payload"
+          }
+        }
+      }
+    },
+    "/v1/fetchDiscoverJobs": {
+      "post": {
+        "summary": "Fetch personalized or discoverable jobs",
+        "tags": [
+          "Jobs"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscoverJobsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of discover jobs"
+          },
+          "400": {
+            "description": "Invalid request data"
+          }
+        }
+      }
+    },
+    "/v1/fetchJobDetail/{jobId}": {
+      "get": {
+        "summary": "Fetch job details by jobId",
+        "tags": [
+          "Jobs"
+        ],
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "AuthHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique job ID"
+          },
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job details fetched successfully"
+          },
+          "404": {
+            "description": "Job not found"
+          }
+        }
+      }
+    },
+    "/v1/fetchGeneralSearch": {
+      "get": {
+        "summary": "Perform general job search using query params",
+        "tags": [
+          "Jobs"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "keyword",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Keyword to search"
+          },
+          {
+            "in": "query",
+            "name": "location",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Location filter"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "description": "Page number"
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            },
+            "description": "Number of items per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Jobs matching search criteria"
+          }
+        }
+      }
+    },
+    "/v1/fetchLookups": {
+      "post": {
+        "summary": "Fetch lookup data based on criteria",
+        "tags": [
+          "Lookup"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lookupType": {
+                    "type": "string",
+                    "enum": [
+                      "occupations",
+                      "vacancy-type",
+                      "entity-sector",
+                      "marital-status",
+                      "driving-license-types",
+                      "disablity-type",
+                      "national-service-status",
+                      "military-grade",
+                      "communication-channels",
+                      "job-search-duration",
+                      "languages",
+                      "language-proficiency",
+                      "skills",
+                      "countries",
+                      "emirates",
+                      "cities",
+                      "district",
+                      "industries",
+                      "job-category",
+                      "education-level",
+                      "career-level",
+                      "certificates",
+                      "certificate-types",
+                      "institutes",
+                      "specialization",
+                      "field-of-study",
+                      "seniority-level",
+                      "gender",
+                      "grading-system",
+                      "work-mode",
+                      "work-shift",
+                      "learn-new-skills",
+                      "job-type",
+                      "training-type",
+                      "salary-range",
+                      "offer-rejection-reason"
+                    ],
+                    "description": "Type of lookup to fetch"
+                  },
+                  "parentId": {
+                    "type": "integer",
+                    "description": "Optional parent ID to filter lookup values"
+                  },
+                  "search": {
+                    "type": "string",
+                    "description": "Optional search text to filter results"
+                  },
+                  "lookupId": {
+                    "type": "string",
+                    "description": "Optional lookup ID to filter"
+                  },
+                  "pageNumber": {
+                    "type": "integer",
+                    "description": "Page number for pagination"
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "description": "Number of results per page"
+                  },
+                  "sortBy": {
+                    "type": "string",
+                    "description": "Sort order or field"
+                  }
+                },
+                "required": [
+                  "lookupType"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lookup data fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchLookupsTypes": {
+      "get": {
+        "summary": "Fetch available lookup types",
+        "tags": [
+          "Lookup"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lookup types fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchEntities": {
+      "post": {
+        "summary": "Fetch entities based on criteria",
+        "tags": [
+          "Lookup"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "At least one of 'entityType' or 'search' must be provided.",
+                "properties": {
+                  "entityType": {
+                    "type": "integer",
+                    "description": "Optional entity type filter"
+                  },
+                  "search": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Optional search text filter"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Entities fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input (if neither entityType nor search provided)"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveNomination": {
+      "post": {
+        "summary": "Submit a nomination for a vacancy",
+        "tags": [
+          "Nomination"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateNomination"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Nomination submitted successfully"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchNominationCount": {
+      "get": {
+        "summary": "Get nomination count",
+        "tags": [
+          "Nomination"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Count retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "example": 5
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveOfferStatus": {
+      "put": {
+        "summary": "Update offer status",
+        "tags": [
+          "Offer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOfferStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Offer status updated successfully"
+          },
+          "400": {
+            "description": "Invalid request payload"
+          }
+        }
+      }
+    },
+    "/v1/fetchOfferCount": {
+      "get": {
+        "summary": "Get total offer count",
+        "tags": [
+          "Offer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offer count fetched successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "example": 10
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/fetchOffers": {
+      "post": {
+        "summary": "Fetch offers with filters",
+        "tags": [
+          "Offer"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetOffersRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of offers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Offer"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload"
+          }
+        }
+      }
+    },
+    "/v1/fetchAdditionalInformation": {
+      "get": {
+        "summary": "Retrieve additional profile information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved additional information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "additionalInfo": {
+                      "type": "string",
+                      "example": "Additional profile details here"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveAdditionalInformation": {
+      "put": {
+        "summary": "Save or update additional profile information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": [
+                {
+                  "$ref": "#/components/schemas/UpdateAdditionalInformation"
+                }
+              ]
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Additional information updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Additional information saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchCertificates": {
+      "get": {
+        "summary": "Retrieve profile certificates",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved certificates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "certificates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "example": "Certificate Name"
+                          },
+                          "issuedBy": {
+                            "type": "string",
+                            "example": "Issuer Name"
+                          },
+                          "issueDate": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2022-01-15"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveCertificate": {
+      "put": {
+        "summary": "Create or update a certificate",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCertificate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Certificate saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Certificate saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/deleteCertificate/{id}": {
+      "delete": {
+        "summary": "Delete a certificate by its SSKey",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          },
+          {
+            "name": "certificateSSKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The certificate SSKey to delete"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Certificate deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Certificate deleted successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid certificateSSKey supplied"
+          },
+          "404": {
+            "description": "Certificate not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveHasCertificate": {
+      "put": {
+        "summary": "Update user's certificate possession status",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateHasCertificateStatus"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Certificate status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Certificate status saved"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchContactInfo": {
+      "get": {
+        "summary": "Retrieve profile contact information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved contact information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "contactInfo": {
+                      "type": "object",
+                      "properties": {
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "example": "user@example.com"
+                        },
+                        "phone": {
+                          "type": "string",
+                          "example": "+1234567890"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveContactInfo": {
+      "put": {
+        "summary": "Update contact information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContactInfo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contact information updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Contact information updated"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchEducationInfo": {
+      "get": {
+        "summary": "Retrieve profile education information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved education information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "education": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "institution": {
+                            "type": "string",
+                            "example": "University Name"
+                          },
+                          "graduationYear": {
+                            "type": "integer",
+                            "example": 2020
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveEducationInfo": {
+      "put": {
+        "summary": "Create or update education information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Education information to create or update",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEducationInfo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Education information saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Education information saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/deleteEducationInfo/{id}": {
+      "delete": {
+        "summary": "Delete education information by educationSSKey",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "name": "educationSSKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The educationSSKey of the education record to delete"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Education information deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Education information deleted successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid educationSSKey supplied"
+          },
+          "404": {
+            "description": "Education information not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchJobExperience": {
+      "get": {
+        "summary": "Retrieve profile job experience",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved job experience",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jobExperience": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "company": {
+                            "type": "string",
+                            "example": "Company Name"
+                          },
+                          "role": {
+                            "type": "string",
+                            "example": "Software Engineer"
+                          },
+                          "startDate": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2018-06-01"
+                          },
+                          "endDate": {
+                            "type": "string",
+                            "format": "date",
+                            "nullable": true,
+                            "example": "2021-09-30"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveJobExperience": {
+      "put": {
+        "summary": "Create or update job experience",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Job experience information to create or update",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateJobExperience"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Job experience saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Job experience saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/deleteJobExperience/{id}": {
+      "delete": {
+        "summary": "Delete job experience by experienceSSKey",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "name": "experienceSSKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The experienceSSKey of the job experience to delete"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job experience deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Job experience deleted successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid experienceSSKey supplied"
+          },
+          "404": {
+            "description": "Job experience not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchJobPreference": {
+      "get": {
+        "summary": "Retrieve job preference information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved job preferences",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jobPreference": {
+                      "type": "object",
+                      "description": "Job preference details",
+                      "example": {
+                        "location": "Dubai",
+                        "jobType": "Full-time",
+                        "expectedSalary": "AED 10000"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveJobPreference": {
+      "put": {
+        "summary": "Create or update job preference",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Job preference data to create or update",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateJobPreference"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Job preference saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Job preference saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchLanguages": {
+      "get": {
+        "summary": "Retrieve profile languages",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved languages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "languages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "example": [
+                        "English",
+                        "Arabic"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveLanguage": {
+      "put": {
+        "summary": "Create or update language information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Language information to create or update",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLanguage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Language information saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Language information saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/deleteLanguage/{id}": {
+      "delete": {
+        "summary": "Delete language by ID",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The ID of the language to delete"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Language deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Language deleted successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "404": {
+            "description": "Language not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchPersonalInfo": {
+      "get": {
+        "summary": "Retrieve personal information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved personal information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "personalInfo": {
+                      "type": "object",
+                      "description": "Basic personal information of the user",
+                      "example": {
+                        "firstName": "John",
+                        "lastName": "Doe",
+                        "gender": "Male",
+                        "dateOfBirth": "1990-01-01"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/savePersonalInfo": {
+      "put": {
+        "summary": "Save or update personal information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePersonalInfo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Personal information saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchResidenceInfo": {
+      "get": {
+        "summary": "Retrieve residence information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved residence information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "residenceInfo": {
+                      "type": "object",
+                      "description": "Residence details such as city, country, etc.",
+                      "example": {
+                        "country": "UAE",
+                        "city": "Dubai",
+                        "visaStatus": "Resident"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveResidenceInfo": {
+      "put": {
+        "summary": "Create or update residence information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Residence information to create or update",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateResidenceInfo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Residence information saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Residence information saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchSkills": {
+      "get": {
+        "summary": "Retrieve profile skills",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved skills",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "example": [
+                        "JavaScript",
+                        "TypeScript",
+                        "Node.js"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveSkills": {
+      "put": {
+        "summary": "Create or update skills information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Skills data to create or update",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSkills"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Skills information saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Skills information saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchEligibility": {
+      "get": {
+        "summary": "Retrieve eligibility information",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved eligibility information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "eligibility": {
+                      "type": "object",
+                      "description": "Eligibility data",
+                      "example": {
+                        "isEligible": true,
+                        "reason": "Meets all criteria"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveFulltimeStudent": {
+      "put": {
+        "summary": "Update full-time student status",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Full-time student status data",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFullTimeStudentStatus"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Full-time student status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Full-time student status updated successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveJobExperienceOverview": {
+      "put": {
+        "summary": "Update job experience overview",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Job experience overview data",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateJobExperienceOverview"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Job experience overview updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Job experience overview updated successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/fetchParsedCVResult": {
+      "get": {
+        "summary": "Retrieve parsed CV result",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved parsed CV result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "parsedCVResult": {
+                      "type": "object",
+                      "description": "Parsed CV result details",
+                      "example": {
+                        "name": "John Doe",
+                        "email": "john.doe@example.com",
+                        "skills": [
+                          "JavaScript",
+                          "Node.js",
+                          "MongoDB"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveParsedCVResult": {
+      "put": {
+        "summary": "Save or update parsed CV result",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "description": "Parsed CV result data to save or update",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Parsed CV result saved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Parsed CV result saved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/discardParsedCVResult": {
+      "delete": {
+        "summary": "Discard parsed CV result",
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Parsed CV result discarded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Parsed CV result discarded successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/saveWishlist": {
+      "post": {
+        "summary": "Save an item to the wishlist",
+        "tags": [
+          "Wishlist"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vacancySSKey": {
+                    "type": "string",
+                    "description": "The ID of the item to save"
+                  }
+                },
+                "required": [
+                  "vacancySSKey"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Wishlist item saved successfully"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    },
+    "/v1/deleteWishlist/:id": {
+      "delete": {
+        "summary": "Delete a wishlist item by vacancySSKey",
+        "tags": [
+          "Wishlist"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GatewayAPIKey"
+          },
+          {
+            "$ref": "#/components/parameters/ThirdPartyToken"
+          },
+          {
+            "$ref": "#/components/parameters/Authorization"
+          },
+          {
+            "in": "path",
+            "name": "vacancySSKey",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The vacancy SS key to delete from the wishlist"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully deleted the wishlist item"
+          },
+          "404": {
+            "description": "Wishlist item not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        }
+      }
+    }
+  },
+  "tags": []
+}

@@ -1,0 +1,23 @@
+FROM harbor.adegov.ae/nodejs/node:20.9.0-bookworm-slim-curl
+
+WORKDIR /usr/app
+
+ENV PATH ./node_modules/.bin:$PATH
+
+COPY jest.config.js .
+COPY package.json .
+COPY yarn.lock .
+COPY swagger.json .
+COPY tsconfig.json .
+COPY .npmrc .
+
+COPY src src
+COPY @types @types
+
+RUN groupadd -r tamm && useradd -r -g tamm tamm && chown -R tamm:tamm .
+
+USER tamm
+
+RUN yarn install --ignore-engines && yarn cache clean --force
+
+CMD ["yarn", "start"]

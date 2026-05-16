@@ -1,0 +1,1310 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`transformToFEFormat should return not update data if id not found 1`] = `
+{
+  "parsedData": {
+    "additionalInfo": {
+      "disabilityType": [],
+      "drivingLicenseType": {
+        "ar": "مركبة خفيفة",
+        "en": "Light",
+      },
+      "drivingLicenseTypeId": 100007,
+      "isPOD": false,
+      "isSavedToDB": false,
+      "isSsaEligibility": false,
+      "isStayUpdatedWithJobs": true,
+      "jobSearchDuration": {
+        "ar": "أقل من عام",
+        "en": "Less than 1 year",
+      },
+      "jobSearchDurationId": 100694,
+      "maritalStatus": {
+        "ar": "أعزب",
+        "en": "Single",
+      },
+      "maritalStatusId": 100002,
+      "nationalServiceNotApplicableReason": "",
+      "nationalServiceStatus": {
+        "grade": {
+          "ar": "أول",
+          "en": "First",
+        },
+        "gradeId": 100673,
+        "nationalServiceEvidenceDoc": {
+          "fileId": "3e969d53-4bb9-4954-8d14-b2e0c4090968",
+          "fileName": "1584059430552__1_.pdf",
+          "fileSSKey": "3e969d53-4bb9-4954-8d14-b2e0c4090968",
+          "size": 161829,
+        },
+        "status": {
+          "ar": "مكتمل",
+          "en": "Completed",
+        },
+        "statusId": 100670,
+      },
+      "numberOfDependents": "0",
+      "podCardNumber": "",
+      "preferredCommunicationChannels": [
+        {
+          "channelName": {
+            "ar": "التواصل المباشر خلال المنصة",
+            "en": "Directly via platform",
+          },
+          "communicationChannelId": 100738,
+        },
+        {
+          "channelName": {
+            "ar": "الرسالة النصية",
+            "en": "Text Message",
+          },
+          "communicationChannelId": 100739,
+        },
+        {
+          "channelName": {
+            "ar": "البريد الإلكتروني",
+            "en": "Email",
+          },
+          "communicationChannelId": 100740,
+        },
+        {
+          "channelName": {
+            "ar": "الإتصال الهاتفي",
+            "en": "Call",
+          },
+          "communicationChannelId": 100741,
+        },
+      ],
+    },
+    "certificate": {
+      "hasCertificate": false,
+      "isSavedToDB": false,
+      "items": {},
+    },
+    "contactInfo": {
+      "email": "sandhya.venugopal@dge.gov.ae",
+      "isSavedToDB": false,
+      "linkedInUrl": "",
+      "phone1": "+971567755340",
+      "phone2": "",
+    },
+    "education": {
+      "isFullTimeStudent": false,
+      "isFulltimeStudentUpdated": false,
+      "isSavedToDB": false,
+      "items": {
+        "mocked-uuid": {
+          "academicAchievements": "",
+          "certificateDoc": null,
+          "countryOfEducation": {
+            "ar": "الهند",
+            "en": "India",
+          },
+          "countryOfEducationId": 100207,
+          "educationLevel": {
+            "ar": "المستوى 7: درجة البكالوريوس",
+            "en": "Level 7: Bachelor's Degree",
+          },
+          "educationLevelId": 100785,
+          "educationSSKey": "mocked-uuid",
+          "educationSSkey": "mocked-uuid",
+          "extracurricularInvolvement": "",
+          "fieldOfStudy": {
+            "ar": "الهندسة",
+            "en": "Engineering",
+          },
+          "fieldOfStudyId": 118264,
+          "gradingSystem": {
+            "ar": "اخرى",
+            "en": "Other",
+          },
+          "gradingSystemId": 100573,
+          "graduationDate": "2010-01-01",
+          "institution": {
+            "ar": "",
+            "en": "",
+          },
+          "institutionId": 0,
+          "isSavedToDB": false,
+          "score": "",
+          "specialization": {
+            "ar": "",
+            "en": "",
+          },
+          "specializationId": 0,
+        },
+      },
+    },
+    "jobExperience": {
+      "cv": {
+        "fileId": "b45e42ff-4950-4871-bed6-7b16930032b8",
+        "fileName": "1584059430552__3_.pdf",
+        "fileSSKey": "b45e42ff-4950-4871-bed6-7b16930032b8",
+        "size": 161829,
+      },
+      "isSavedToDB": false,
+      "items": {
+        "mocked-uuid": {
+          "endDate": "2011-11-01",
+          "entity": {
+            "ar": "",
+            "en": "",
+          },
+          "entityCity": {
+            "ar": "",
+            "en": "",
+          },
+          "entityCityId": 0,
+          "entityCountry": {
+            "ar": "الهند",
+            "en": "India",
+          },
+          "entityCountryId": 100207,
+          "entityEmirate": {
+            "ar": "",
+            "en": "",
+          },
+          "entityEmirateId": 0,
+          "entityId": 0,
+          "entityIndustry": {
+            "ar": "المعلومات والاتصالات والنقل",
+            "en": "Information, Communication & Transportation",
+          },
+          "entityIndustryId": 100966,
+          "entitySector": {
+            "ar": "شركة قطاع خاص - إمارات أخرى",
+            "en": "Private company - Other Emirates",
+          },
+          "entitySectorId": 1406,
+          "experienceSSKey": "mocked-uuid",
+          "isSavedToDB": false,
+          "jobTitle": {
+            "ar": "مطور ويب / مطورة ويب",
+            "en": "web developer",
+          },
+          "jobTitleId": 102722,
+          "levelOfSeniority": {
+            "ar": "أخصائي",
+            "en": "Specialist",
+          },
+          "levelOfSeniorityId": 101035,
+          "otherEntity": "Quinnox Consultancy",
+          "otherJobTitle": "",
+          "otherLevelOfSeniority": "",
+          "primaryJobRole": "Technical Developer",
+          "reasonForLeaving": "",
+          "seniorityLevelId": 101035,
+          "startDate": "2010-09-01",
+          "workMode": {
+            "ar": "فى موقع العمل",
+            "en": "On-Site",
+          },
+          "workModeId": 100720,
+          "workType": {
+            "ar": "دوام كامل",
+            "en": "Full time",
+          },
+          "workTypeId": 100732,
+        },
+      },
+      "totalYearsOfExperience": {
+        "ar": "",
+        "en": "",
+        "id": 0,
+      },
+    },
+    "jobPreference": {
+      "availableStartDate": "2025-08-31",
+      "cities": [
+        {
+          "cityId": 100285,
+          "cityName": {
+            "ar": "الظفرة",
+            "en": "Al Dhafra",
+          },
+        },
+        {
+          "cityId": 100286,
+          "cityName": {
+            "ar": "الظهر",
+            "en": "Al Dhar",
+          },
+        },
+        {
+          "cityId": 100287,
+          "cityName": {
+            "ar": "دبي",
+            "en": "Dubai",
+          },
+        },
+      ],
+      "entitySectors": [
+        {
+          "sectorId": 1402,
+          "sectorName": {
+            "ar": "حكومي - اتحادي",
+            "en": "Governmental - Federal",
+          },
+        },
+      ],
+      "height": 0,
+      "industries": [
+        {
+          "industryId": 100965,
+          "industryName": {
+            "ar": "الطاقة",
+            "en": "Energy",
+          },
+        },
+        {
+          "industryId": 100966,
+          "industryName": {
+            "ar": "المعلومات والاتصالات والنقل",
+            "en": "Information, Communication & Transportation",
+          },
+        },
+        {
+          "industryId": 100964,
+          "industryName": {
+            "ar": "التجارة وأنشطة الأعمال",
+            "en": "Trade & Business Activities",
+          },
+        },
+      ],
+      "isMilitaryRelatedJobs": false,
+      "isSavedToDB": false,
+      "isWillingToLearnNewSkills": {
+        "ar": "نعم، أنا حريص على تعلم مهارات جديدة",
+        "en": "Yes, I am eager to learn new skills",
+      },
+      "isWillingToTravel": false,
+      "jobTitle": {
+        "ar": "",
+        "en": "",
+      },
+      "jobTitleId": "0",
+      "otherJobTitles": [],
+      "preferedShifts": [
+        {
+          "preferedShiftId": 100663,
+          "preferedShiftName": {
+            "ar": "أنا متقبل لجميع فترات العمل",
+            "en": "I am open to all shifts",
+          },
+        },
+      ],
+      "preferenceSSkey": "0af2c908-989f-43f3-aeda-a1b59e758e00",
+      "weight": 0,
+      "willingToLearnNewSkillId": 100691,
+      "workModes": [
+        {
+          "workModeId": 100720,
+          "workModeName": {
+            "ar": "فى موقع العمل",
+            "en": "On-Site",
+          },
+        },
+      ],
+      "workTypes": [
+        {
+          "workTypeId": 100730,
+          "workTypeName": {
+            "ar": "برنامج تدريبي ",
+            "en": "Training Program",
+          },
+        },
+        {
+          "workTypeId": 100732,
+          "workTypeName": {
+            "ar": "دوام كامل",
+            "en": "Full time",
+          },
+        },
+      ],
+    },
+    "language": {
+      "items": {},
+    },
+    "personalInfo": {
+      "aboutMe": "Over 8+ years of experience in app development industry. Have been known for wearing multiple hats during my career growth ranging from a Head of Tech, Product Manager to Engineering manager. Have been heading a talented pool of developers based in India and UK. Managed projects for client Adidas, WHotel, Canon, EPSON, BAT, Argos, Samsung, Vita Coco, ABB, Phillips, Oracle, cab:app.",
+      "dateOfBirth": "1984-11-01",
+      "emiratesId": "784199789395571",
+      "familyBookId": "1234",
+      "firstName": {
+        "ar": "احمد",
+        "en": "Ahmed",
+      },
+      "fullName": {
+        "ar": "احمد  ",
+        "en": "Ahmed Majid",
+      },
+      "gender": {
+        "ar": "ذكر",
+        "en": "Male",
+      },
+      "genderId": 100000,
+      "isSavedToDB": false,
+      "lastName": {
+        "ar": "",
+        "en": "",
+      },
+      "latestJobTitle": {
+        "ar": "مطور برمجيات / مطورة برمجيات",
+        "en": "software developer",
+      },
+      "personalPhoto": {
+        "fileId": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+        "fileName": "35_x_40.jpg",
+        "fileSSKey": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+        "size": 129921,
+      },
+      "profileBuilderStatus": {
+        "additionalInfoStep": true,
+        "certificationStep": true,
+        "contactInfoStep": true,
+        "educationStep": true,
+        "experienceStep": true,
+        "jobPreferenceStep": true,
+        "languageInfoStep": true,
+        "personalStep": true,
+        "recentJobTitle": true,
+        "residenceInfoStep": true,
+        "skillsStep": true,
+      },
+      "profileCompletionPercent": 100,
+      "yearsOfExperience": {
+        "ar": "15",
+        "en": "15",
+        "id": 1315,
+      },
+    },
+    "residenceInfo": {
+      "address": "",
+      "city": {
+        "ar": "",
+        "en": "",
+      },
+      "cityId": 0,
+      "country": {
+        "ar": "المملكة المتحدة",
+        "en": "United Kingdom",
+      },
+      "countryId": 100113,
+      "district": {
+        "ar": "",
+        "en": "",
+      },
+      "districtId": 0,
+      "emirate": {
+        "ar": "",
+        "en": "",
+      },
+      "emirateId": 0,
+      "isSavedToDB": false,
+    },
+    "skills": {
+      "isSavedToDB": false,
+      "skills": [
+        {
+          "ar": "Android",
+          "en": "Android (mobile operating systems)",
+          "id": 116076,
+        },
+        {
+          "ar": "لغة برمجة جافا سكريبت",
+          "en": "JavaScript",
+          "id": 107639,
+        },
+        {
+          "ar": "iOS",
+          "en": "iOS",
+          "id": 115507,
+        },
+        {
+          "ar": "الإخماد",
+          "en": "SQL",
+          "id": 109204,
+        },
+        {
+          "ar": "أطر برمجيات الأجهزة المحمولة",
+          "en": "mobile device software frameworks",
+          "id": 114345,
+        },
+        {
+          "ar": "انغيلار",
+          "en": "Angular",
+          "id": 106024,
+        },
+        {
+          "ar": "مراقبة السحاب ورفع التقارير",
+          "en": "cloud monitoring and reporting",
+          "id": 112156,
+        },
+      ],
+    },
+  },
+  "profileData": {
+    "additionalInfo": {
+      "disabilityType": [],
+      "drivingLicenseType": {
+        "ar": "مركبة خفيفة",
+        "en": "Light",
+      },
+      "drivingLicenseTypeId": 100007,
+      "isPOD": false,
+      "isSsaEligibility": false,
+      "isStayUpdatedWithJobs": true,
+      "jobSearchDuration": {
+        "ar": "أقل من عام",
+        "en": "Less than 1 year",
+      },
+      "jobSearchDurationId": 100694,
+      "maritalStatus": {
+        "ar": "أعزب",
+        "en": "Single",
+      },
+      "maritalStatusId": 100002,
+      "nationalServiceNotApplicableReason": "",
+      "nationalServiceStatus": {
+        "grade": {
+          "ar": "أول",
+          "en": "First",
+        },
+        "gradeId": 100673,
+        "nationalServiceEvidenceDoc": {
+          "fileId": "3e969d53-4bb9-4954-8d14-b2e0c4090968",
+          "fileName": "1584059430552__1_.pdf",
+          "fileSSKey": "3e969d53-4bb9-4954-8d14-b2e0c4090968",
+          "size": 161829,
+        },
+        "status": {
+          "ar": "مكتمل",
+          "en": "Completed",
+        },
+        "statusId": 100670,
+      },
+      "numberOfDependents": "0",
+      "podCardNumber": "",
+      "preferredCommunicationChannels": [
+        {
+          "channelName": {
+            "ar": "التواصل المباشر خلال المنصة",
+            "en": "Directly via platform",
+          },
+          "communicationChannelId": 100738,
+        },
+        {
+          "channelName": {
+            "ar": "الرسالة النصية",
+            "en": "Text Message",
+          },
+          "communicationChannelId": 100739,
+        },
+        {
+          "channelName": {
+            "ar": "البريد الإلكتروني",
+            "en": "Email",
+          },
+          "communicationChannelId": 100740,
+        },
+        {
+          "channelName": {
+            "ar": "الإتصال الهاتفي",
+            "en": "Call",
+          },
+          "communicationChannelId": 100741,
+        },
+      ],
+    },
+    "contactInfo": {
+      "email": "sandhya.venugopal@dge.gov.ae",
+      "linkedInUrl": "",
+      "phone1": "+971567755340",
+      "phone2": "",
+    },
+    "jobPreference": {
+      "availableStartDate": "2025-08-31",
+      "cities": [
+        {
+          "cityId": 100285,
+          "cityName": {
+            "ar": "الظفرة",
+            "en": "Al Dhafra",
+          },
+        },
+        {
+          "cityId": 100286,
+          "cityName": {
+            "ar": "الظهر",
+            "en": "Al Dhar",
+          },
+        },
+        {
+          "cityId": 100287,
+          "cityName": {
+            "ar": "دبي",
+            "en": "Dubai",
+          },
+        },
+      ],
+      "entitySectors": [
+        {
+          "sectorId": 1402,
+          "sectorName": {
+            "ar": "حكومي - اتحادي",
+            "en": "Governmental - Federal",
+          },
+        },
+      ],
+      "height": 0,
+      "industries": [
+        {
+          "industryId": 100965,
+          "industryName": {
+            "ar": "الطاقة",
+            "en": "Energy",
+          },
+        },
+        {
+          "industryId": 100966,
+          "industryName": {
+            "ar": "المعلومات والاتصالات والنقل",
+            "en": "Information, Communication & Transportation",
+          },
+        },
+        {
+          "industryId": 100964,
+          "industryName": {
+            "ar": "التجارة وأنشطة الأعمال",
+            "en": "Trade & Business Activities",
+          },
+        },
+      ],
+      "isMilitaryRelatedJobs": false,
+      "isWillingToLearnNewSkills": {
+        "ar": "نعم، أنا حريص على تعلم مهارات جديدة",
+        "en": "Yes, I am eager to learn new skills",
+      },
+      "isWillingToTravel": false,
+      "jobTitle": {
+        "ar": "",
+        "en": "",
+      },
+      "jobTitleId": "0",
+      "otherJobTitles": [],
+      "preferedShifts": [
+        {
+          "preferedShiftId": 100663,
+          "preferedShiftName": {
+            "ar": "أنا متقبل لجميع فترات العمل",
+            "en": "I am open to all shifts",
+          },
+        },
+      ],
+      "preferenceSSkey": "0af2c908-989f-43f3-aeda-a1b59e758e00",
+      "weight": 0,
+      "willingToLearnNewSkillId": 100691,
+      "workModes": [
+        {
+          "workModeId": 100720,
+          "workModeName": {
+            "ar": "فى موقع العمل",
+            "en": "On-Site",
+          },
+        },
+      ],
+      "workTypes": [
+        {
+          "workTypeId": 100730,
+          "workTypeName": {
+            "ar": "برنامج تدريبي ",
+            "en": "Training Program",
+          },
+        },
+        {
+          "workTypeId": 100732,
+          "workTypeName": {
+            "ar": "دوام كامل",
+            "en": "Full time",
+          },
+        },
+      ],
+    },
+    "personalInfo": {
+      "aboutMe": "Over 8+ years of experience in app development industry. Have been known for wearing multiple hats during my career growth ranging from a Head of Tech, Product Manager to Engineering manager. Have been heading a talented pool of developers based in India and UK. Managed projects for client Adidas, WHotel, Canon, EPSON, BAT, Argos, Samsung, Vita Coco, ABB, Phillips, Oracle, cab:app.",
+      "dateOfBirth": "1984-11-01",
+      "emiratesId": "784199789395571",
+      "familyBookId": "1234",
+      "firstName": {
+        "ar": "احمد",
+        "en": "Ahmed",
+      },
+      "fullName": {
+        "ar": "احمد  ",
+        "en": "Ahmed Majid",
+      },
+      "gender": {
+        "ar": "ذكر",
+        "en": "Male",
+      },
+      "genderId": 100000,
+      "lastName": {
+        "ar": "",
+        "en": "",
+      },
+      "latestJobTitle": {
+        "ar": "مطور برمجيات / مطورة برمجيات",
+        "en": "software developer",
+      },
+      "personalPhoto": {
+        "fileId": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+        "fileName": "35_x_40.jpg",
+        "fileSSKey": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+        "size": 129921,
+      },
+      "profileBuilderStatus": {
+        "additionalInfoStep": true,
+        "certificationStep": true,
+        "contactInfoStep": true,
+        "educationStep": true,
+        "experienceStep": true,
+        "jobPreferenceStep": true,
+        "languageInfoStep": true,
+        "personalStep": true,
+        "recentJobTitle": true,
+        "residenceInfoStep": true,
+        "skillsStep": true,
+      },
+      "profileCompletionPercent": 100,
+      "yearsOfExperience": {
+        "ar": "15",
+        "en": "15",
+        "id": 1315,
+      },
+    },
+    "residenceInfo": {
+      "address": "",
+      "city": {
+        "ar": "أبو ظبي",
+        "en": "Abu Dhabi",
+      },
+      "cityId": 100325,
+      "country": {
+        "ar": "الإمارات العربية المتحدة",
+        "en": "United Arab Emirates",
+      },
+      "countryId": 100158,
+      "district": {
+        "ar": "المدينة الصناعية",
+        "en": "Industrial City",
+      },
+      "districtId": 100370,
+      "emirate": {
+        "ar": "إمارة أبوظبي",
+        "en": "Abu Dhabi Emirate",
+      },
+      "emirateId": 100278,
+    },
+  },
+}
+`;
+
+exports[`transformToFEFormat when api contract get corrupdated 1`] = `
+{
+  "parsedData": {
+    "additionalInfo": {
+      "disabilityType": [],
+      "drivingLicenseType": {
+        "ar": "مركبة خفيفة",
+        "en": "Light",
+      },
+      "drivingLicenseTypeId": 100007,
+      "isPOD": false,
+      "isSavedToDB": false,
+      "isSsaEligibility": false,
+      "isStayUpdatedWithJobs": true,
+      "jobSearchDuration": {
+        "ar": "أقل من عام",
+        "en": "Less than 1 year",
+      },
+      "jobSearchDurationId": 100694,
+      "maritalStatus": {
+        "ar": "أعزب",
+        "en": "Single",
+      },
+      "maritalStatusId": 100002,
+      "nationalServiceNotApplicableReason": "",
+      "nationalServiceStatus": {
+        "grade": {
+          "ar": "أول",
+          "en": "First",
+        },
+        "gradeId": 100673,
+        "nationalServiceEvidenceDoc": {
+          "fileId": "3e969d53-4bb9-4954-8d14-b2e0c4090968",
+          "fileName": "1584059430552__1_.pdf",
+          "fileSSKey": "3e969d53-4bb9-4954-8d14-b2e0c4090968",
+          "size": 161829,
+        },
+        "status": {
+          "ar": "مكتمل",
+          "en": "Completed",
+        },
+        "statusId": 100670,
+      },
+      "numberOfDependents": "0",
+      "podCardNumber": "",
+      "preferredCommunicationChannels": [
+        {
+          "channelName": {
+            "ar": "التواصل المباشر خلال المنصة",
+            "en": "Directly via platform",
+          },
+          "communicationChannelId": 100738,
+        },
+        {
+          "channelName": {
+            "ar": "الرسالة النصية",
+            "en": "Text Message",
+          },
+          "communicationChannelId": 100739,
+        },
+        {
+          "channelName": {
+            "ar": "البريد الإلكتروني",
+            "en": "Email",
+          },
+          "communicationChannelId": 100740,
+        },
+        {
+          "channelName": {
+            "ar": "الإتصال الهاتفي",
+            "en": "Call",
+          },
+          "communicationChannelId": 100741,
+        },
+      ],
+    },
+    "certificate": {
+      "hasCertificate": false,
+      "isSavedToDB": false,
+      "items": {},
+    },
+    "contactInfo": {
+      "email": undefined,
+      "isSavedToDB": false,
+      "linkedInUrl": "",
+      "phone1": undefined,
+      "phone2": "",
+    },
+    "education": {
+      "isFullTimeStudent": false,
+      "isFulltimeStudentUpdated": false,
+      "isSavedToDB": false,
+      "items": {},
+    },
+    "jobExperience": {
+      "cv": {
+        "fileId": "b45e42ff-4950-4871-bed6-7b16930032b8",
+        "fileName": "1584059430552__3_.pdf",
+        "fileSSKey": "b45e42ff-4950-4871-bed6-7b16930032b8",
+        "size": 161829,
+      },
+      "isSavedToDB": false,
+      "items": {},
+      "totalYearsOfExperience": {
+        "ar": "",
+        "en": "",
+        "id": 0,
+      },
+    },
+    "jobPreference": {
+      "availableStartDate": "2025-08-31",
+      "cities": [
+        {
+          "cityId": 100285,
+          "cityName": {
+            "ar": "الظفرة",
+            "en": "Al Dhafra",
+          },
+        },
+        {
+          "cityId": 100286,
+          "cityName": {
+            "ar": "الظهر",
+            "en": "Al Dhar",
+          },
+        },
+        {
+          "cityId": 100287,
+          "cityName": {
+            "ar": "دبي",
+            "en": "Dubai",
+          },
+        },
+      ],
+      "entitySectors": [
+        {
+          "sectorId": 1402,
+          "sectorName": {
+            "ar": "حكومي - اتحادي",
+            "en": "Governmental - Federal",
+          },
+        },
+      ],
+      "height": 0,
+      "industries": [
+        {
+          "industryId": 100965,
+          "industryName": {
+            "ar": "الطاقة",
+            "en": "Energy",
+          },
+        },
+        {
+          "industryId": 100966,
+          "industryName": {
+            "ar": "المعلومات والاتصالات والنقل",
+            "en": "Information, Communication & Transportation",
+          },
+        },
+        {
+          "industryId": 100964,
+          "industryName": {
+            "ar": "التجارة وأنشطة الأعمال",
+            "en": "Trade & Business Activities",
+          },
+        },
+      ],
+      "isMilitaryRelatedJobs": false,
+      "isSavedToDB": false,
+      "isWillingToLearnNewSkills": {
+        "ar": "نعم، أنا حريص على تعلم مهارات جديدة",
+        "en": "Yes, I am eager to learn new skills",
+      },
+      "isWillingToTravel": false,
+      "jobTitle": {
+        "ar": "",
+        "en": "",
+      },
+      "jobTitleId": "0",
+      "otherJobTitles": [],
+      "preferedShifts": [
+        {
+          "preferedShiftId": 100663,
+          "preferedShiftName": {
+            "ar": "أنا متقبل لجميع فترات العمل",
+            "en": "I am open to all shifts",
+          },
+        },
+      ],
+      "preferenceSSkey": "0af2c908-989f-43f3-aeda-a1b59e758e00",
+      "weight": 0,
+      "willingToLearnNewSkillId": 100691,
+      "workModes": [
+        {
+          "workModeId": 100720,
+          "workModeName": {
+            "ar": "فى موقع العمل",
+            "en": "On-Site",
+          },
+        },
+      ],
+      "workTypes": [
+        {
+          "workTypeId": 100730,
+          "workTypeName": {
+            "ar": "برنامج تدريبي ",
+            "en": "Training Program",
+          },
+        },
+        {
+          "workTypeId": 100732,
+          "workTypeName": {
+            "ar": "دوام كامل",
+            "en": "Full time",
+          },
+        },
+      ],
+    },
+    "language": {
+      "items": {},
+    },
+    "personalInfo": {
+      "aboutMe": "Over 8+ years of experience in app development industry. Have been known for wearing multiple hats during my career growth ranging from a Head of Tech, Product Manager to Engineering manager. Have been heading a talented pool of developers based in India and UK. Managed projects for client Adidas, WHotel, Canon, EPSON, BAT, Argos, Samsung, Vita Coco, ABB, Phillips, Oracle, cab:app.",
+      "dateOfBirth": "1984-11-01",
+      "emiratesId": "784199789395571",
+      "familyBookId": "1234",
+      "firstName": {
+        "ar": "احمد",
+        "en": "Ahmed",
+      },
+      "fullName": {
+        "ar": "احمد  ",
+        "en": "Ahmed Majid",
+      },
+      "gender": {
+        "ar": "ذكر",
+        "en": "Male",
+      },
+      "genderId": 100000,
+      "isSavedToDB": false,
+      "lastName": {
+        "ar": "",
+        "en": "",
+      },
+      "latestJobTitle": {
+        "ar": "مطور برمجيات / مطورة برمجيات",
+        "en": "software developer",
+      },
+      "personalPhoto": {
+        "fileId": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+        "fileName": "35_x_40.jpg",
+        "fileSSKey": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+        "size": 129921,
+      },
+      "profileBuilderStatus": {
+        "additionalInfoStep": true,
+        "certificationStep": true,
+        "contactInfoStep": true,
+        "educationStep": true,
+        "experienceStep": true,
+        "jobPreferenceStep": true,
+        "languageInfoStep": true,
+        "personalStep": true,
+        "recentJobTitle": true,
+        "residenceInfoStep": true,
+        "skillsStep": true,
+      },
+      "profileCompletionPercent": 100,
+      "yearsOfExperience": {
+        "ar": "15",
+        "en": "15",
+        "id": 1315,
+      },
+    },
+    "residenceInfo": {
+      "address": "",
+      "city": {
+        "ar": "",
+        "en": "",
+      },
+      "cityId": 0,
+      "country": {
+        "ar": "المملكة المتحدة",
+        "en": "United Kingdom",
+      },
+      "countryId": 100113,
+      "district": {
+        "ar": "",
+        "en": "",
+      },
+      "districtId": 0,
+      "emirate": {
+        "ar": "",
+        "en": "",
+      },
+      "emirateId": 0,
+      "isSavedToDB": false,
+    },
+    "skills": {
+      "isSavedToDB": false,
+      "skills": [
+        {
+          "ar": "Android",
+          "en": "Android (mobile operating systems)",
+          "id": 116076,
+        },
+        {
+          "ar": "لغة برمجة جافا سكريبت",
+          "en": "JavaScript",
+          "id": 107639,
+        },
+        {
+          "ar": "iOS",
+          "en": "iOS",
+          "id": 115507,
+        },
+        {
+          "ar": "الإخماد",
+          "en": "SQL",
+          "id": 109204,
+        },
+        {
+          "ar": "أطر برمجيات الأجهزة المحمولة",
+          "en": "mobile device software frameworks",
+          "id": 114345,
+        },
+        {
+          "ar": "انغيلار",
+          "en": "Angular",
+          "id": 106024,
+        },
+        {
+          "ar": "مراقبة السحاب ورفع التقارير",
+          "en": "cloud monitoring and reporting",
+          "id": 112156,
+        },
+      ],
+    },
+  },
+  "profileData": {
+    "additionalInfo": {
+      "disabilityType": [],
+      "drivingLicenseType": {
+        "ar": "مركبة خفيفة",
+        "en": "Light",
+      },
+      "drivingLicenseTypeId": 100007,
+      "isPOD": false,
+      "isSsaEligibility": false,
+      "isStayUpdatedWithJobs": true,
+      "jobSearchDuration": {
+        "ar": "أقل من عام",
+        "en": "Less than 1 year",
+      },
+      "jobSearchDurationId": 100694,
+      "maritalStatus": {
+        "ar": "أعزب",
+        "en": "Single",
+      },
+      "maritalStatusId": 100002,
+      "nationalServiceNotApplicableReason": "",
+      "nationalServiceStatus": {
+        "grade": {
+          "ar": "أول",
+          "en": "First",
+        },
+        "gradeId": 100673,
+        "nationalServiceEvidenceDoc": {
+          "fileId": "3e969d53-4bb9-4954-8d14-b2e0c4090968",
+          "fileName": "1584059430552__1_.pdf",
+          "fileSSKey": "3e969d53-4bb9-4954-8d14-b2e0c4090968",
+          "size": 161829,
+        },
+        "status": {
+          "ar": "مكتمل",
+          "en": "Completed",
+        },
+        "statusId": 100670,
+      },
+      "numberOfDependents": "0",
+      "podCardNumber": "",
+      "preferredCommunicationChannels": [
+        {
+          "channelName": {
+            "ar": "التواصل المباشر خلال المنصة",
+            "en": "Directly via platform",
+          },
+          "communicationChannelId": 100738,
+        },
+        {
+          "channelName": {
+            "ar": "الرسالة النصية",
+            "en": "Text Message",
+          },
+          "communicationChannelId": 100739,
+        },
+        {
+          "channelName": {
+            "ar": "البريد الإلكتروني",
+            "en": "Email",
+          },
+          "communicationChannelId": 100740,
+        },
+        {
+          "channelName": {
+            "ar": "الإتصال الهاتفي",
+            "en": "Call",
+          },
+          "communicationChannelId": 100741,
+        },
+      ],
+    },
+    "contactInfo": {},
+    "jobPreference": {
+      "availableStartDate": "2025-08-31",
+      "cities": [
+        {
+          "cityId": 100285,
+          "cityName": {
+            "ar": "الظفرة",
+            "en": "Al Dhafra",
+          },
+        },
+        {
+          "cityId": 100286,
+          "cityName": {
+            "ar": "الظهر",
+            "en": "Al Dhar",
+          },
+        },
+        {
+          "cityId": 100287,
+          "cityName": {
+            "ar": "دبي",
+            "en": "Dubai",
+          },
+        },
+      ],
+      "entitySectors": [
+        {
+          "sectorId": 1402,
+          "sectorName": {
+            "ar": "حكومي - اتحادي",
+            "en": "Governmental - Federal",
+          },
+        },
+      ],
+      "height": 0,
+      "industries": [
+        {
+          "industryId": 100965,
+          "industryName": {
+            "ar": "الطاقة",
+            "en": "Energy",
+          },
+        },
+        {
+          "industryId": 100966,
+          "industryName": {
+            "ar": "المعلومات والاتصالات والنقل",
+            "en": "Information, Communication & Transportation",
+          },
+        },
+        {
+          "industryId": 100964,
+          "industryName": {
+            "ar": "التجارة وأنشطة الأعمال",
+            "en": "Trade & Business Activities",
+          },
+        },
+      ],
+      "isMilitaryRelatedJobs": false,
+      "isWillingToLearnNewSkills": {
+        "ar": "نعم، أنا حريص على تعلم مهارات جديدة",
+        "en": "Yes, I am eager to learn new skills",
+      },
+      "isWillingToTravel": false,
+      "jobTitle": {
+        "ar": "",
+        "en": "",
+      },
+      "jobTitleId": "0",
+      "otherJobTitles": [],
+      "preferedShifts": [
+        {
+          "preferedShiftId": 100663,
+          "preferedShiftName": {
+            "ar": "أنا متقبل لجميع فترات العمل",
+            "en": "I am open to all shifts",
+          },
+        },
+      ],
+      "preferenceSSkey": "0af2c908-989f-43f3-aeda-a1b59e758e00",
+      "weight": 0,
+      "willingToLearnNewSkillId": 100691,
+      "workModes": [
+        {
+          "workModeId": 100720,
+          "workModeName": {
+            "ar": "فى موقع العمل",
+            "en": "On-Site",
+          },
+        },
+      ],
+      "workTypes": [
+        {
+          "workTypeId": 100730,
+          "workTypeName": {
+            "ar": "برنامج تدريبي ",
+            "en": "Training Program",
+          },
+        },
+        {
+          "workTypeId": 100732,
+          "workTypeName": {
+            "ar": "دوام كامل",
+            "en": "Full time",
+          },
+        },
+      ],
+    },
+    "personalInfo": {
+      "aboutMe": "Over 8+ years of experience in app development industry. Have been known for wearing multiple hats during my career growth ranging from a Head of Tech, Product Manager to Engineering manager. Have been heading a talented pool of developers based in India and UK. Managed projects for client Adidas, WHotel, Canon, EPSON, BAT, Argos, Samsung, Vita Coco, ABB, Phillips, Oracle, cab:app.",
+      "dateOfBirth": "1984-11-01",
+      "emiratesId": "784199789395571",
+      "familyBookId": "1234",
+      "firstName": {
+        "ar": "احمد",
+        "en": "Ahmed",
+      },
+      "fullName": {
+        "ar": "احمد  ",
+        "en": "Ahmed Majid",
+      },
+      "gender": {
+        "ar": "ذكر",
+        "en": "Male",
+      },
+      "genderId": 100000,
+      "lastName": {
+        "ar": "",
+        "en": "",
+      },
+      "latestJobTitle": {
+        "ar": "مطور برمجيات / مطورة برمجيات",
+        "en": "software developer",
+      },
+      "personalPhoto": {
+        "fileId": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+        "fileName": "35_x_40.jpg",
+        "fileSSKey": "60bfb53c-0efb-4768-88d3-2d84af76ac50",
+        "size": 129921,
+      },
+      "profileBuilderStatus": {
+        "additionalInfoStep": true,
+        "certificationStep": true,
+        "contactInfoStep": true,
+        "educationStep": true,
+        "experienceStep": true,
+        "jobPreferenceStep": true,
+        "languageInfoStep": true,
+        "personalStep": true,
+        "recentJobTitle": true,
+        "residenceInfoStep": true,
+        "skillsStep": true,
+      },
+      "profileCompletionPercent": 100,
+      "yearsOfExperience": {
+        "ar": "15",
+        "en": "15",
+        "id": 1315,
+      },
+    },
+    "residenceInfo": {
+      "address": "",
+      "city": {
+        "ar": "أبو ظبي",
+        "en": "Abu Dhabi",
+      },
+      "cityId": 100325,
+      "country": {
+        "ar": "الإمارات العربية المتحدة",
+        "en": "United Arab Emirates",
+      },
+      "countryId": 100158,
+      "district": {
+        "ar": "المدينة الصناعية",
+        "en": "Industrial City",
+      },
+      "districtId": 100370,
+      "emirate": {
+        "ar": "إمارة أبوظبي",
+        "en": "Abu Dhabi Emirate",
+      },
+      "emirateId": 100278,
+    },
+  },
+}
+`;

@@ -1,0 +1,30 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`formatPayloadForCertificate when data not saved should return data, default payload 1`] = `
+{
+  "certificationCopyDocumentSSKey": "",
+  "certificationTitleID": 100792,
+  "certificationTypeID": 100790,
+  "completionDate": "2025-07-15",
+  "countryID": 100019,
+  "doesThisCertificateExpire": false,
+  "expiryDate": "1900-01-01",
+  "instituteID": 118240,
+}
+`;
+
+exports[`formatPayloadForCertificate when data not saved should return data, when otherCertificationTitle, certificateScore,otherInstitute is set 1`] = `
+{
+  "certificateScore": "95",
+  "certificationCopyDocumentSSKey": "123",
+  "certificationTitleID": 100792,
+  "certificationTypeID": 100790,
+  "completionDate": "2025-07-15",
+  "countryID": 100019,
+  "doesThisCertificateExpire": false,
+  "expiryDate": "1900-01-01",
+  "instituteID": 118240,
+  "otherCertificationTitle": "Sample Certification Title",
+  "otherInstitute": "Sample Other Institute",
+}
+`;
